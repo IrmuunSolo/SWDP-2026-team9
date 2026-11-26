@@ -1,0 +1,22 @@
+# Лаб 10 (Г.Нармандах): Prisma migration-ийг campusfind:lab10 image-ээр нэг удаа ажиллуулах Job.
+# Postgres бэлэн болохоос өмнө ажиллавал backoffLimit-ийн хүрээнд дахин оролдоно.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: campusfind-migrate
+spec:
+  backoffLimit: 6
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: migrate
+          image: campusfind:lab10
+          imagePullPolicy: Never
+          command: ['npm', 'run', 'db:deploy']
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: campusfind-db
+                  key: DATABASE_URL
