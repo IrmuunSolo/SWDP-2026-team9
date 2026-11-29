@@ -1,32 +1,11 @@
-import { test, after } from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, mkdtemp, writeFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
-import ts from 'typescript';
+import { loadPostUi } from './loadPostUi.mjs';
 
-// Transpile the actual client/helpers with the existing TypeScript dependency.
-const dir = await mkdtemp(join(tmpdir(), 'campusfind-web-'));
-const contract = import.meta.resolve('@campusfind/contracts');
-for (const [source, target] of [
-  ['../src/api/client.ts', 'client.mjs'],
-  ['../src/features/posts/shared/postUi.ts', 'postUi.mjs'],
-]) {
-  const text = (await readFile(new URL(source, import.meta.url), 'utf8'))
-    .replaceAll("'@campusfind/contracts'", JSON.stringify(contract))
-    .replaceAll("'../../../api/client'", "'./client.mjs'");
-  await writeFile(
-    join(dir, target),
-    ts.transpileModule(text, {
-      compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
-    }).outputText,
-  );
-}
-after(() => rm(dir, { recursive: true, force: true }));
-const { api, ApiError } = await import(pathToFileURL(join(dir, 'client.mjs')));
+const { client, postUi } = await loadPostUi();
+const { api, ApiError } = client;
 const { localToday, validatePost, parseQuery, queryParams, photoSelectionError, postError } =
-  await import(pathToFileURL(join(dir, 'postUi.mjs')));
+  postUi;
 const valid = {
   type: 'FOUND',
   title: ' Түлхүүр ',
