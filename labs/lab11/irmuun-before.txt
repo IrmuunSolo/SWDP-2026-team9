@@ -1,0 +1,22 @@
+Base: 5028d60 (PR #37)
+Node: v24.14.1
+Command: npm run test -w @campusfind/web
+
+
+> @campusfind/web@0.1.0 test
+> node --test test/posts.test.mjs
+
+✔ shared validation: trim, required fields, LOST/FOUND separation, GUARD and future local date (5.0625ms)
+✔ query: canonical empty parameters, pagination, combined filters, invalid range/page (1.8885ms)
+✔ photo limits: MIME, strictly under 5MB and total count (0.1597ms)
+✔ transport: cookie/CSRF, multipart browser boundary, binary, errors/expired session and abort (34.8527ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 567.2672
+
+Exit code: 0
