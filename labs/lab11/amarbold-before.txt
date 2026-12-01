@@ -1,0 +1,12 @@
+Base: a407b13 (main after PR #39)
+
+Command: npm run test -w @campusfind/web
+Tests: 9, passed: 9, failed: 0
+Exit code: 0
+
+Command: npm test
+API tests: 32, passed: 32, failed: 0
+Lab 7 tests: 15, passed: 15, failed: 0
+Exit code: 0
+
+The contracts workspace did not have a test script.
