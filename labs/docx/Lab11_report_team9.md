@@ -1,7 +1,7 @@
 # Лаборатори 11 — Автомат тест бичих, CI Pipeline-д холбох
 
 **Баг:** 9 · **Төсөл:** CampusFind / SWDP-2026-team9
-**Огноо:** 2026-11-26 – [дууссан] · **Дараалал:** Г.Нармандах → Л.Ирмүүн → Э.Амарболд
+**Огноо:** 2026-11-26 – 2026-12-01 · **Дараалал:** Г.Нармандах → Л.Ирмүүн → Э.Амарболд
 **Тестийн сан:** `node:test` + `node:assert/strict` (Node 24)
 
 ## Зорилго
@@ -77,9 +77,23 @@ AAA (Arrange → Act → Assert) зарчмаар unit тест бичих, mock
 
 [`postUi.test.mjs`](../../frontend/test/postUi.test.mjs) · [Өмнөх гаралт](../lab11/irmuun-before.txt) · [Дараах гаралт](../lab11/irmuun-after.txt)
 
-## Э.Амарболд — Contracts схем, CI нэгтгэл, санаатай унагах
+## Э.Амарболд — Contracts схем ба CI нэгтгэл — Хийгдсэн
 
-Төлөв: Хүлээгдэж байна
+**Хариуцсан гишүүн** Э.Амарболд · **Branch** `lab11/amarbold-contract-tests-ci` · **Reviewer** Г.Нармандах
+
+Бүртгэл болон зарлал үүсгэхэд frontend, backend хоёрын ашигладаг гэрээг AAA (Arrange → Act → Assert) бүтэцтэй таван unit тестээр шалгав.
+
+| № | Тест | Төрөл | Arrange → Act → Assert |
+| --- | --- | --- | --- |
+| 1 | Зөв бүртгэл | Хэвийн | Захдаа зайтай нэр, и-мэйл, оюутны кодыг `registerSchema`-д өгч, зайг авсан өгөгдөл буцсаныг шалгав |
+| 2 | Зөв LOST зарлал | Хэвийн | Бүрэн LOST зарлалыг `createPostSchema`-д өгч, бүх талбар хэвээр буцсаныг шалгав |
+| 3 | Нууц үгийн уртын хил | Хил | 11 ба 129 тэмдэгтэд `password` алдаа гарч, 12 ба 128 тэмдэгтийг зөвшөөрснийг шалгав |
+| 4 | Оюутны код ба илүү талбар | Хил | Жижиг үсэгтэй болон 8 оронтой кодын алдааг `studentCode` дээр, илүү талбарын алдааг `unrecognized_keys` кодоор шалгав |
+| 5 | Frontend схемийг дуудах | Mock | `t.mock.method()`-аар жинхэнэ `safeParse` дуудлагыг бүртгэж, `validatePost` оролтыг яг нэг удаа дамжуулсныг шалгав |
+
+`npm run test -w @campusfind/contracts` командыг нэмсэн. Foundation workflow нь API болон Лаб 7-ын тестийн дараа frontend, contracts тестийг push болон PR бүрд ажиллуулна. Contracts-ийн локал 5/5 тест, ESLint болон `npm run check` амжилттай дууссан.
+
+[Contracts тест](../../packages/contracts/test/schemas.test.mjs) · [Foundation workflow](../../.github/workflows/foundation.yml) · [Эхлэхийн өмнөх үр дүн](../lab11/amarbold-before.txt)
 
 ## Тестийн тоо
 
@@ -87,14 +101,20 @@ AAA (Arrange → Act → Assert) зарчмаар unit тест бичих, mock
 | --- | --- | --- |
 | API unit | 25 | 32 (Нармандах +7) |
 | Frontend | 4 | 9 (Ирмүүн +5) |
-| Contracts | 0 | [Амарболд] |
+| Contracts | 0 | 5 (Амарболд +5) |
 | Лаб 7 | 15 | 15 |
+| **Нийт** | **44** | **61** |
 
 ## CI
+
+| Гүйлт | Commit SHA | Ажиглалт |
+| --- | --- | --- |
+| [Санаатай унагасан Foundation #69](https://github.com/IrmuunSolo/SWDP-2026-team9/actions/runs/46573617873/job/142390524279) | `27dad516d1038710e65826b7764d1be67716492a` | `safeParse`-ийн дуудлагын хүлээлтийг 1-ээс 2 болгож өөрчлөхөд `validatePost calls the shared schema once with the input` тест `1 !== 2` алдаагаар унав. Contracts 4/5 тэнцэж, алхам exit 1-ээр дууссан. |
+| [Засварласан Foundation #71](https://github.com/IrmuunSolo/SWDP-2026-team9/actions/runs/46573817114/job/142391195216) | `a9bed2d5ba70e327072836f4fcb83092df405c43` | Дуудлагын хүлээлтийг 1 болгож сэргээсний дараа frontend 9/9, contracts 5/5, PostgreSQL integration болон Foundation шалгалт амжилттай дуусав. |
 
 ![CI амжилттай](../lab11/01-ci-success.png)
 ![Санаатай унасан CI](../lab11/02-ci-failed.png)
 
 ## Нийт дүгнэлт
 
-[Сүүлийн ээлжид бөглөнө]
+Тестийн тоо 44-өөс 61 болж нэмэгдэв. Backend-д өгөгдлийн санг mock хийж нэвтрэлтийн төлөвийг шалгав. Frontend-д цагийг тогтоож огнооны хилийг шалгав. Contracts-д схемийн дуудлагыг бүртгэж, frontend шалгалтын үед хуваалцсан гэрээг ашиглаж байгааг баталгаажуулав. Санаатай буруу хүлээлт тавихад Foundation contracts алхам дээр зогссон. Засварыг буцаасны дараа бүх тестийг дахин ажиллуулав.
