@@ -17,6 +17,7 @@ function subscribeQuery(listener: () => void) {
   return () => window.removeEventListener('popstate', listener);
 }
 const querySnapshot = () => window.location.search;
+import { Icon } from '../../Icon';
 export function PostsPage() {
   const search = useSyncExternalStore(subscribeQuery, querySnapshot);
   const [data, setData] = useState<Page>();
@@ -83,11 +84,20 @@ export function PostsPage() {
   }
   return (
     <section>
-      <h1>Гээгдсэн ба олдсон эд зүйлс</h1>
-      <p>Зараа нийтэлж, сургуулийн хүрээнд эд зүйлээ олоорой.</p>
-      <div className="actions">
-        <a href="/posts/new/lost">Гээгдсэн зүйл бүртгэх</a>
-        <a href="/posts/new/found">Олдсон зүйл бүртгэх</a>
+      <div className="board-banner">
+        <div className="banner-copy">
+          <h1>Гээгдсэн ба олдсон эд зүйлс</h1>
+          <p>Зараа нийтэлж, сургуулийн хүрээнд эд зүйлээ олоорой.</p>
+          <div className="actions">
+            <a href="/posts/new/lost">
+              <Icon name="search" /> Гээгдсэн зүйл бүртгэх
+            </a>
+            <a href="/posts/new/found">
+              <Icon name="plus" /> Олдсон зүйл бүртгэх
+            </a>
+          </div>
+        </div>
+        <div className="still-life" aria-hidden="true" />
       </div>
       <form key={search} className="post-filters" onSubmit={apply}>
         <label className="search-keyword">

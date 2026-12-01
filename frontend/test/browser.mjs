@@ -1,4 +1,5 @@
 // Test-only HTTP fixtures. No fixture is imported by production code.
+import { workflows } from './workflow-browser.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
@@ -381,6 +382,7 @@ try {
     ),
   );
   await page.screenshot({ path: join(output, 'mobile-form.png'), fullPage: true });
+  await workflows(page, base, output, user, post, png);
   assert.deepEqual(errors, []);
   // Browser reports expected HTTP/aborted fixture requests as console errors.
   const unexpected = consoleErrors.filter(

@@ -1,0 +1,29 @@
+const shapes = {
+  pin: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  home: 'm3 11 9-8 9 8 M5 10v11h5v-7h4v7h5V10',
+  posts: 'M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z',
+  chat: 'M21 11a8 8 0 0 1-8 8H8l-5 3 1-6a8 8 0 0 1-1-5 9 9 0 0 1 18 0Z',
+  bell: 'M4 17h16l-2-3v-4a6 6 0 1 0-12 0v4z M10 20a2 2 0 0 0 4 0',
+  search: 'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z m-1 5 6 6',
+  plus: 'M12 4v16 M4 12h16',
+  key: 'M15 3a6 6 0 1 1-4 10L4 20H2v-4l7-7a6 6 0 0 1 6-6Z M16 7h1',
+  tag: 'M3 4h9l9 9-8 8-10-10z M7 8h1',
+  archive: 'M3 4h18v5H3z M5 9v12h14V9 M10 13h4',
+} as const;
+export function Icon({ name }: { name: keyof typeof shapes }) {
+  return (
+    <svg
+      className="ui-icon"
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={shapes[name]} />
+    </svg>
+  );
+}

@@ -603,6 +603,45 @@ footer {
   border-radius: 8px;
   background: white;
 }
+.workflow {
+  display: grid;
+  gap: 1rem;
+  max-width: 48rem;
+  margin: 1.5rem auto;
+  overflow-wrap: anywhere;
+}
+.workflow section,
+.workflow details {
+  background: white;
+  border: 1px solid #d9e3de;
+  padding: 1rem;
+  border-radius: 8px;
+}
+.workflow fieldset {
+  border: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.workflow summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.workflow form {
+  margin-block: 1rem;
+}
+.workflow button {
+  justify-self: start;
+}
+.workflow input,
+.workflow textarea,
+.workflow select {
+  max-width: 100%;
+}
+.site-header nav {
+  flex-wrap: wrap;
+}
 .post-detail {
   margin-top: 24px;
 }

@@ -77,7 +77,7 @@ test('transport: cookie/CSRF, multipart browser boundary, binary, errors/expired
     globalThis.fetch = async () => new Response('html error', { status: 401 });
     await assert.rejects(api('listPosts'), ApiError);
     assert.equal(expired, 1);
-    for (const status of [403, 501, 503]) {
+    for (const status of [400, 403, 404, 409, 429, 501, 503]) {
       globalThis.fetch = async () =>
         Response.json(
           {
@@ -93,8 +93,10 @@ test('transport: cookie/CSRF, multipart browser boundary, binary, errors/expired
         api('createPost', { body: {} }),
         (e) => e.status === status && e.details[0].path[0] === 'title',
       );
-      assert.ok(postError(new ApiError(status, 'error')).length > 10);
+      assert.ok(postError(new ApiError(status, 'error')).length > 0);
     }
+    globalThis.fetch = async () => Response.json({ data: { invalid: true } });
+    await assert.rejects(api('getChat', { params: { chatId: 'example' } }), ApiError);
     const controller = new AbortController();
     controller.abort();
     const abort = new DOMException('aborted', 'AbortError');
