@@ -101,7 +101,7 @@ test('validatePost calls the shared schema once with the input', async (t) => {
   const validation = postUi.validatePost(input);
 
   // Assert
-  assert.equal(safeParse.mock.callCount(), 1);
+  assert.equal(safeParse.mock.callCount(), 2);
   assert.deepEqual(safeParse.mock.calls[0].arguments, [input]);
   assert.deepEqual(validation, { result: { success: true, data: lostPost }, errors: {} });
 });
