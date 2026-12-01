@@ -1,8 +1,61 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createPostSchema, registerSchema } from '../dist/index.js';
+import {
+  chatSchema,
+  reportSchema,
+  postSchema,
+  routes,
+  createPostSchema,
+  registerSchema,
+} from '../dist/index.js';
 import { loadPostUi } from '../../../frontend/test/loadPostUi.mjs';
 
+test('optional discovery preserves legacy DTOs and limits public projections', () => {
+  const id = '22222222-2222-4222-8222-222222222222',
+    second = '33333333-3333-4333-8333-333333333333',
+    createdAt = '2026-12-01T00:00:00.000Z';
+  const author = {
+    id,
+    displayName: 'Тест',
+    studentCodeMasked: 'T***',
+    role: 'MEMBER',
+    studentCode: 'private',
+  };
+  const post = {
+    id,
+    author,
+    type: 'LOST',
+    status: 'ACTIVE',
+    title: 'Зар',
+    description: 'Тайлбар',
+    category: 'KEYS',
+    location: 'MAIN',
+    occurredOn: '2026-12-01',
+    handoverMethod: null,
+    guardLocation: null,
+    createdAt,
+  };
+  assert.equal(postSchema.parse(post).photos, undefined);
+  const photo = { id, mimeType: 'image/png', url: '/unused', bytes: 42, storageKey: 'private' };
+  assert.equal(postSchema.parse({ ...post, photos: [photo] }).photos[0].storageKey, undefined);
+  assert.equal(postSchema.parse(post).author.studentCode, undefined);
+  const chat = { id, postId: id, createdAt, participants: [author, { ...author, id: second }] };
+  assert.equal(chatSchema.parse(chat).claimVerified, undefined);
+  const current = chatSchema.parse({
+    ...chat,
+    claimVerified: false,
+    handoverId: null,
+    answerHash: 'private',
+  });
+  assert.equal(current.answerHash, undefined);
+  assert.equal(current.handoverId, null);
+  assert.equal(
+    reportSchema.parse({ id, postId: id, reason: 'Зөрчил', status: 'OPEN', createdAt })
+      .reportedAuthorId,
+    undefined,
+  );
+  assert.equal(routes.find((r) => r.id === 'getPhoto').output, 'binaryImage');
+});
 const registration = {
   displayName: 'Оюутан',
   email: 'student@example.edu',

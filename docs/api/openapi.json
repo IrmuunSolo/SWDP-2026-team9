@@ -2011,6 +2011,43 @@
                           ],
                           "additionalProperties": false
                         },
+                        "photos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "mimeType": {
+                                "type": "string",
+                                "enum": [
+                                  "image/jpeg",
+                                  "image/png"
+                                ]
+                              },
+                              "bytes": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "url",
+                              "mimeType",
+                              "bytes"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 3
+                        },
+                        "closedReason": {
+                          "type": "string",
+                          "nullable": true
+                        },
                         "type": {
                           "type": "string",
                           "enum": [
@@ -2697,6 +2734,43 @@
                                 ],
                                 "additionalProperties": false
                               },
+                              "photos": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid"
+                                    },
+                                    "url": {
+                                      "type": "string"
+                                    },
+                                    "mimeType": {
+                                      "type": "string",
+                                      "enum": [
+                                        "image/jpeg",
+                                        "image/png"
+                                      ]
+                                    },
+                                    "bytes": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "url",
+                                    "mimeType",
+                                    "bytes"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "maxItems": 3
+                              },
+                              "closedReason": {
+                                "type": "string",
+                                "nullable": true
+                              },
                               "type": {
                                 "type": "string",
                                 "enum": [
@@ -3229,6 +3303,43 @@
                           ],
                           "additionalProperties": false
                         },
+                        "photos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "mimeType": {
+                                "type": "string",
+                                "enum": [
+                                  "image/jpeg",
+                                  "image/png"
+                                ]
+                              },
+                              "bytes": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "url",
+                              "mimeType",
+                              "bytes"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 3
+                        },
+                        "closedReason": {
+                          "type": "string",
+                          "nullable": true
+                        },
                         "type": {
                           "type": "string",
                           "enum": [
@@ -3703,6 +3814,43 @@
                             "role"
                           ],
                           "additionalProperties": false
+                        },
+                        "photos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "mimeType": {
+                                "type": "string",
+                                "enum": [
+                                  "image/jpeg",
+                                  "image/png"
+                                ]
+                              },
+                              "bytes": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "url",
+                              "mimeType",
+                              "bytes"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 3
+                        },
+                        "closedReason": {
+                          "type": "string",
+                          "nullable": true
                         },
                         "type": {
                           "type": "string",
@@ -4264,6 +4412,43 @@
                           ],
                           "additionalProperties": false
                         },
+                        "photos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "mimeType": {
+                                "type": "string",
+                                "enum": [
+                                  "image/jpeg",
+                                  "image/png"
+                                ]
+                              },
+                              "bytes": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "url",
+                              "mimeType",
+                              "bytes"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 3
+                        },
+                        "closedReason": {
+                          "type": "string",
+                          "nullable": true
+                        },
                         "type": {
                           "type": "string",
                           "enum": [
@@ -4728,6 +4913,15 @@
               "enum": [
                 "web"
               ]
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
             }
           }
         ],
@@ -6023,6 +6217,14 @@
                           "minItems": 2,
                           "maxItems": 2
                         },
+                        "handoverId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
+                        },
+                        "claimVerified": {
+                          "type": "boolean"
+                        },
                         "createdAt": {
                           "type": "string",
                           "format": "date-time"
@@ -6475,6 +6677,14 @@
                             "minItems": 2,
                             "maxItems": 2
                           },
+                          "handoverId": {
+                            "type": "string",
+                            "format": "uuid",
+                            "nullable": true
+                          },
+                          "claimVerified": {
+                            "type": "boolean"
+                          },
                           "createdAt": {
                             "type": "string",
                             "format": "date-time"
@@ -6917,6 +7127,14 @@
                           },
                           "minItems": 2,
                           "maxItems": 2
+                        },
+                        "handoverId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
+                        },
+                        "claimVerified": {
+                          "type": "boolean"
                         },
                         "createdAt": {
                           "type": "string",
@@ -13440,6 +13658,10 @@
                             "RESOLVED"
                           ]
                         },
+                        "reportedAuthorId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
                         "createdAt": {
                           "type": "string",
                           "format": "date-time"
@@ -13893,6 +14115,10 @@
                               "RESOLVED"
                             ]
                           },
+                          "reportedAuthorId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
                           "createdAt": {
                             "type": "string",
                             "format": "date-time"
@@ -14323,6 +14549,10 @@
                             "OPEN",
                             "RESOLVED"
                           ]
+                        },
+                        "reportedAuthorId": {
+                          "type": "string",
+                          "format": "uuid"
                         },
                         "createdAt": {
                           "type": "string",
