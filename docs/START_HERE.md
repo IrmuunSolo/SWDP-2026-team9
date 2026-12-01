@@ -14,6 +14,8 @@ packages/contracts/    Хамтарсан — HTTP input/output, API owner/ху�
 docs/                  Нэгдсэн заавар
 ```
 
+Frontend-ийн өнөөгийн route, QA, demo-г [FRONTEND_COMPLETE](FRONTEND_COMPLETE.md), API хэрэгжүүлэх дараалал, permission ба transaction тестийг [BACKEND_FRONTEND_HANDOFF](BACKEND_FRONTEND_HANDOFF.md)-аас харна.
+
 ## Унших дараалал
 
 1. [Орчин суулгах](SETUP.md): нэг root `.env`, root npm командууд.

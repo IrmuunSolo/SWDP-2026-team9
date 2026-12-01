@@ -4,6 +4,8 @@ Base URL: `http://localhost:3000/api/v1`. Browser → same-origin `/api/v1`; Swa
 
 Үйлчилгээний нэмэлт PUBLIC замууд: `GET /health` → `{data:{status:"ok"}}`, `GET /health/ready` → `{data:{status:"ready"}}`; DB холбогдохгүй бол readiness 503. Эдгээр нь бизнесийн 34 замаас тусдаа.
 
+Дэлгэц бүрийн consumer, optional discovery, retry ба эрхийн acceptance шалгуурыг [frontend/backend handoff](BACKEND_FRONTEND_HANDOFF.md)-д нэгтгэв.
+
 ## Нэгдсэн формат
 
 - JSON field camelCase; ID UUID v4; enum uppercase; цаг ISO 8601 UTC; occurredOn нь `YYYY-MM-DD`, цагийн бүсгүй календарийн огноо.
