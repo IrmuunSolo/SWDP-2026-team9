@@ -1,0 +1,27 @@
+Base: 5028d60 (PR #37)
+Node: v24.14.1
+Command: npm run test -w @campusfind/web
+
+
+> @campusfind/web@0.1.0 test
+> node --test test/posts.test.mjs test/postUi.test.mjs
+
+✔ postError shows a sign-in message for an expired session (0.7269ms)
+✔ queryParams omits empty filters and default pagination (0.7163ms)
+✔ readQuery trims known filters and discards whitespace-only or unknown keys (0.2285ms)
+✔ validatePost accepts today and reports an occurredOn error for tomorrow (3.4675ms)
+✔ validatePost uses the mocked local day across midnight and a year boundary (0.4597ms)
+✔ shared validation: trim, required fields, LOST/FOUND separation, GUARD and future local date (4.09ms)
+✔ query: canonical empty parameters, pagination, combined filters, invalid range/page (1.3604ms)
+✔ photo limits: MIME, strictly under 5MB and total count (0.177ms)
+✔ transport: cookie/CSRF, multipart browser boundary, binary, errors/expired session and abort (20.3134ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 479.605
+
+Exit code: 0
