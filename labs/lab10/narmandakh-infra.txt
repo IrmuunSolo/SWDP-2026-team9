@@ -1,0 +1,38 @@
+NAME                            READY   STATUS      RESTARTS   AGE
+pod/campusfind-migrate-j44k9    0/1     Completed   0          5s
+pod/mailpit-dd8cd79dc-75tbs     1/1     Running     0          27s
+pod/postgres-549cb94d44-mbc8s   1/1     Running     0          27s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)             AGE
+service/kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP             81s
+service/mailpit      ClusterIP   10.110.117.53   <none>        1025/TCP,8025/TCP   27s
+service/postgres     ClusterIP   10.111.0.180    <none>        5432/TCP            27s
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/postgres-data   Bound    pvc-168af8a1-e15a-4ba0-a3dd-9794d6b8a58c   1Gi        RWO            standard       <unset>                 27s
+
+NAME                           STATUS     COMPLETIONS   DURATION   AGE
+job.batch/campusfind-migrate   Complete   1/1           5s         5s
+
+> campusfind@0.1.0 db:deploy
+> npm run db:deploy -w @campusfind/database
+
+
+> @campusfind/database@0.1.0 db:deploy
+> node --env-file-if-exists=../.env ../node_modules/prisma/build/index.js migrate deploy
+
+../.env not found. Continuing without it.
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "campusfind", schema "public" at "postgres:5432"
+
+1 migration found in prisma/migrations
+
+Applying migration `20261020000000_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261020000000_init/
+    └─ migration.sql
+
+All migrations have been successfully applied.
