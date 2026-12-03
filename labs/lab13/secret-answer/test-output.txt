@@ -1,47 +1,19 @@
+Lab 13 final verification attempt — 2026-12-04
+Working directory: repository root
 
-> campusfind-lab13@1.0.0 test
-> node --test
+$ npm --prefix labs/lab13 test
+dyld[9959]: Library not loaded: /opt/homebrew/opt/simdjson/lib/libsimdjson.33.dylib
+  Referenced from: /opt/homebrew/Cellar/node/26.7.0/bin/node
+  Reason: tried: '/opt/homebrew/opt/simdjson/lib/libsimdjson.33.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/opt/simdjson/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file)
+Exit code: 134
 
-✔ should reset failed attempts after successful login (1.365958ms)
-✔ should increment failed attempts after incorrect password (0.076958ms)
-✔ should lock account after fifth failed attempt (0.053875ms)
-✔ should allow login when current time equals lockedUntil (0.046208ms)
-✔ should not call verifyPassword while account is locked (0.175625ms)
-✔ should not log in when verifyPassword resolves a non-boolean value (0.174125ms)
-✔ should start counting from one after an expired lock and a wrong password (0.05775ms)
-✔ should not pass an over-long password to verifyPassword (0.070667ms)
-✔ should reject invalid state and dependencies with TypeError (0.109917ms)
-✔ accepts a valid registration (1.797958ms)
-✔ normalizes the form without mutating it or trimming the password (0.359167ms)
-✔ accepts the exact minimum and maximum lengths (0.106166ms)
-✔ rejects name and password just outside both limits (0.116667ms)
-✔ matches the production string lengths for supplementary Unicode characters (0.066667ms)
-✔ validates the ASCII email syntax before case normalization (0.08725ms)
-✔ calls the domain provider exactly once for a valid email (0.150667ms)
-✔ rejects nonmatching domains including subdomains and similar names (0.080958ms)
-✔ enforces email length at 254 characters (0.076459ms)
-✔ reports all field failures without echoing the password or extra values (0.119958ms)
-✔ rejects unknown own keys even when they are non-enumerable (0.076458ms)
-✔ requires form fields to be supplied as own properties (0.048667ms)
-✔ throws TypeError for invalid form containers or dependency contracts (0.303084ms)
-✔ accepts a matching answer (47.4035ms)
-✔ rejects a different answer (44.82275ms)
-✔ normalizes Unicode, case, and repeated whitespace (45.201459ms)
-✔ applies Unicode NFKC normalization (44.886ms)
-✔ accepts one and one hundred normalized characters (89.472416ms)
-✔ uses the injected random source to create a 16-byte salt (22.558666ms)
-✔ uses a new random salt for repeated hashes (44.631542ms)
-✔ rejects malformed and unsupported stored hashes without throwing (0.426334ms)
-✔ validates the answer type and normalized length (0.237792ms)
-ℹ tests 31
-ℹ suites 0
-ℹ pass 31
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 385.419333
+$ npx --no-install eslint labs/lab13 --max-warnings=0
+dyld[9966]: Library not loaded: /opt/homebrew/opt/simdjson/lib/libsimdjson.33.dylib
+  Referenced from: /opt/homebrew/Cellar/node/26.7.0/bin/node
+  Reason: tried: '/opt/homebrew/opt/simdjson/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/opt/simdjson/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file)
+Exit code: 134
 
-Exit code: 0
-npx --no-install eslint labs/lab13 --max-warnings=0: exit code 0
-git diff --check: PASS
+$ git diff --check
+PASS (exit 0)
+
+The installed Node executable cannot start because its linked simdjson.33.dylib is missing. No test or ESLint results were produced; the earlier 31/31 and ESLint exit 0 entries were historical results, not this verification attempt.
