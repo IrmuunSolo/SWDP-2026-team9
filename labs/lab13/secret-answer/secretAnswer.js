@@ -1,13 +1,24 @@
-import { promisify } from 'node:util';
 import { randomBytes, scrypt as scryptCallback, timingSafeEqual } from 'node:crypto';
 
-const scrypt = promisify(scryptCallback);
 const SCRYPT_N = 16384;
 const SCRYPT_R = 8;
 const SCRYPT_P = 1;
 const KEY_LENGTH = 32;
 const SALT_LENGTH = 16;
 const MAXMEM = 64 * 1024 * 1024;
+
+/** Wrap node:crypto's callback API without importing another Node module. */
+function scrypt(password, salt, keyLength, options) {
+  return new Promise((resolve, reject) => {
+    scryptCallback(password, salt, keyLength, options, (error, derivedKey) => {
+      if (error) {
+        reject(error);
+        return;
+      }
+      resolve(derivedKey);
+    });
+  });
+}
 
 /** Normalize a secret answer consistently for hashing and verification. */
 function normalizeAnswer(answer) {
