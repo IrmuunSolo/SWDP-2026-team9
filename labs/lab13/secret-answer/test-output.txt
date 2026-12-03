@@ -1,19 +1,54 @@
-Lab 13 final verification attempt — 2026-12-04
-Working directory: repository root
+Lab 13 verification — 2026-12-04
+Environment: Docker image node:24-bookworm (Node.js v24.23.0)
+Image digest: sha256:cc20f01f0ea153efb1ec65804424f45637920784bba93874171d228c386fcb5f
 
 $ npm --prefix labs/lab13 test
-dyld[9959]: Library not loaded: /opt/homebrew/opt/simdjson/lib/libsimdjson.33.dylib
-  Referenced from: /opt/homebrew/Cellar/node/26.7.0/bin/node
-  Reason: tried: '/opt/homebrew/opt/simdjson/lib/libsimdjson.33.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/opt/simdjson/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file)
-Exit code: 134
+> campusfind-lab13@1.0.0 test
+> node --test
+
+✔ should reset failed attempts after successful login
+✔ should increment failed attempts after incorrect password
+✔ should lock account after fifth failed attempt
+✔ should allow login when current time equals lockedUntil
+✔ should not call verifyPassword while account is locked
+✔ should not log in when verifyPassword resolves a non-boolean value
+✔ should start counting from one after an expired lock and a wrong password
+✔ should not pass an over-long password to verifyPassword
+✔ should reject invalid state and dependencies with TypeError
+✔ accepts a valid registration
+✔ normalizes the form without mutating it or trimming the password
+✔ accepts the exact minimum and maximum lengths
+✔ rejects name and password just outside both limits
+✔ matches the production string lengths for supplementary Unicode characters
+✔ validates the ASCII email syntax before case normalization
+✔ calls the domain provider exactly once for a valid email
+✔ rejects nonmatching domains including subdomains and similar names
+✔ enforces email length at 254 characters
+✔ reports all field failures without echoing the password or extra values
+✔ rejects unknown own keys even when they are non-enumerable
+✔ requires form fields to be supplied as own properties
+✔ throws TypeError for invalid form containers or dependency contracts
+✔ accepts a matching answer
+✔ rejects a different answer
+✔ normalizes Unicode, case, and repeated whitespace
+✔ applies Unicode NFKC normalization
+✔ accepts one and one hundred normalized characters
+✔ uses the injected random source to create a 16-byte salt
+✔ uses a new random salt for repeated hashes
+✔ rejects malformed and unsupported stored hashes without throwing
+✔ validates the answer type and normalized length
+
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+Exit code: 0
 
 $ npx --no-install eslint labs/lab13 --max-warnings=0
-dyld[9966]: Library not loaded: /opt/homebrew/opt/simdjson/lib/libsimdjson.33.dylib
-  Referenced from: /opt/homebrew/Cellar/node/26.7.0/bin/node
-  Reason: tried: '/opt/homebrew/opt/simdjson/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/opt/simdjson/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file), '/opt/homebrew/Cellar/simdjson/5.0.5/lib/libsimdjson.33.dylib' (no such file)
-Exit code: 134
+Exit code: 0 (no diagnostics)
 
 $ git diff --check
 PASS (exit 0)
-
-The installed Node executable cannot start because its linked simdjson.33.dylib is missing. No test or ESLint results were produced; the earlier 31/31 and ESLint exit 0 entries were historical results, not this verification attempt.
