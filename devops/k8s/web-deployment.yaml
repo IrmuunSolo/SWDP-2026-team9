@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels:
+    app: campusfind-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campusfind-web
+  template:
+    metadata:
+      labels:
+        app: campusfind-web
+    spec:
+      containers:
+        - name: web
+          image: campusfind:lab10
+          imagePullPolicy: Never
+          command:
+            - npm
+            - run
+            - dev
+            - -w
+            - '@campusfind/web'
+            - --
+            - --host
+            - 0.0.0.0
+          ports:
+            - containerPort: 5173
+          env:
+            - name: API_PROXY_TARGET
+              value: http://api:3000
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5173
+            initialDelaySeconds: 5
+            periodSeconds: 5

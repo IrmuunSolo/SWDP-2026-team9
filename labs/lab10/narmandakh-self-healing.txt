@@ -1,0 +1,16 @@
+=== BEFORE POD DELETION ===
+NAME                   READY   STATUS    RESTARTS   AGE
+api-7968d7849f-7gglc   1/1     Running   0          9m19s
+api-7968d7849f-wp4f2   1/1     Running   0          9m19s
+api-7968d7849f-xfmrh   1/1     Running   0          9m19s
+=== DELETING POD: api-7968d7849f-7gglc ===
+pod "api-7968d7849f-7gglc" deleted from default namespace
+Waiting for deployment "api" rollout to finish: 2 of 3 updated replicas are available...
+deployment "api" successfully rolled out
+=== AFTER SELF-HEALING ===
+NAME                   READY   STATUS    RESTARTS   AGE
+api-7968d7849f-sqpwk   1/1     Running   0          6s
+api-7968d7849f-wp4f2   1/1     Running   0          9m25s
+api-7968d7849f-xfmrh   1/1     Running   0          9m25s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    3/3     3            3           9m25s

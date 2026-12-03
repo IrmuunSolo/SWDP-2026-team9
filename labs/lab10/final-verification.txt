@@ -1,0 +1,57 @@
+Verification time: 2026-12-04 01:40:28 +08
+NAME       STATUS   ROLES           AGE    VERSION
+minikube   Ready    control-plane   7d1h   v1.37.0
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                  SELECTOR
+deployment.apps/api        3/3     3            3           20m    api          campusfind:lab10        app=campusfind-api
+deployment.apps/mailpit    1/1     1            1           7d1h   mailpit      axllent/mailpit:v1.27   app=mailpit
+deployment.apps/postgres   1/1     1            1           7d1h   postgres     postgres:17-alpine      app=postgres
+deployment.apps/web        1/1     1            1           20m    web          campusfind:lab10        app=campusfind-web
+
+NAME                            READY   STATUS      RESTARTS      AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+pod/api-785854f7cf-5ptjx        1/1     Running     0             8m41s   10.244.0.11   minikube   <none>           <none>
+pod/api-785854f7cf-9v94d        1/1     Running     0             8m47s   10.244.0.10   minikube   <none>           <none>
+pod/api-785854f7cf-mpct4        1/1     Running     0             8m35s   10.244.0.12   minikube   <none>           <none>
+pod/campusfind-migrate-j44k9    0/1     Completed   0             7d1h    <none>        minikube   <none>           <none>
+pod/mailpit-dd8cd79dc-75tbs     1/1     Running     1 (25m ago)   7d1h    10.244.0.2    minikube   <none>           <none>
+pod/postgres-549cb94d44-mbc8s   1/1     Running     1 (25m ago)   7d1h    10.244.0.3    minikube   <none>           <none>
+pod/web-6df4c54ff8-7grnc        1/1     Running     0             20m     10.244.0.8    minikube   <none>           <none>
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)             AGE    SELECTOR
+service/api          ClusterIP   10.96.184.124   <none>        3000/TCP            20m    app=campusfind-api
+service/kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP             7d1h   <none>
+service/mailpit      ClusterIP   10.110.117.53   <none>        1025/TCP,8025/TCP   7d1h   app=mailpit
+service/postgres     ClusterIP   10.111.0.180    <none>        5432/TCP            7d1h   app=postgres
+service/web          NodePort    10.110.58.108   <none>        5173:31559/TCP      20m    app=campusfind-web
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE    VOLUMEMODE
+persistentvolumeclaim/postgres-data   Bound    pvc-168af8a1-e15a-4ba0-a3dd-9794d6b8a58c   1Gi        RWO            standard       <unset>                 7d1h   Filesystem
+
+NAME                           STATUS     COMPLETIONS   DURATION   AGE    CONTAINERS   IMAGES             SELECTOR
+job.batch/campusfind-migrate   Complete   1/1           5s         7d1h   migrate      campusfind:lab10   batch.kubernetes.io/controller-uid=d8a94d3c-2386-4874-987d-883c5679ffea
+NAME   ENDPOINTS                                            AGE
+api    10.244.0.10:3000,10.244.0.11:3000,10.244.0.12:3000   20m
+web    10.244.0.8:5173                                      20m
+{"data":{"status":"ready"}}
+
+> campusfind@0.1.0 db:deploy
+> npm run db:deploy -w @campusfind/database
+
+
+> @campusfind/database@0.1.0 db:deploy
+> node --env-file-if-exists=../.env ../node_modules/prisma/build/index.js migrate deploy
+
+../.env not found. Continuing without it.
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "campusfind", schema "public" at "postgres:5432"
+
+1 migration found in prisma/migrations
+
+Applying migration `20261020000000_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261020000000_init/
+    └─ migration.sql
+
+All migrations have been successfully applied.

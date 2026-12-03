@@ -1,74 +1,46 @@
 # Лаборатори 10 — Minikube орчинд Deployment, Service үүсгэх
 
 **Баг:** 9 · **Төсөл:** CampusFind / SWDP-2026-team9
-**Огноо:** 2026-11-26 – [дууссан] · **Дараалал:** Г.Нармандах → Л.Ирмүүн → Э.Амарболд
+**Огноо:** 2026-11-26 – 2026-12-04 · **Дараалал:** Г.Нармандах → Л.Ирмүүн → Э.Амарболд
 
 **Гарын авлага:** Лаборатори 9 «Minikube орчинд Deployment, Service үүсгэх» (10-р долоо хоног). Багийн дугаарлалт долоо хоногоор явдаг тул Лаб 10 гэж нэрлэв.
 
 ## Зорилго
 
-Лаб 9-д Docker Compose-оор ажиллуулсан CampusFind-ийг Kubernetes (Minikube) орчинд шилжүүлэх: Deployment (3 replica), Service үүсгэх, Pod устгахад Kubernetes өөрөө сэргээдэг (self-healing) болохыг батлах.
+Лаб 9-ийн CampusFind image-ийг Minikube-д ажиллуулж, PostgreSQL болон Mailpit-ийн хамаарлыг бэлдэх, Prisma migration ажиллуулах, API-г гурван replica-тай Deployment ба Service-ээр, web-ийг нэг replica-тай Deployment ба NodePort Service-ээр ажиллуулах. Pod устахад Deployment controller replica-г автоматаар нөхөж байгааг шалгав.
 
-| Гишүүн | Хэсэг | Файл |
-| --- | --- | --- |
-| Г.Нармандах | Infra: Postgres, Mailpit, ConfigMap, Secret, migration Job | `devops/k8s/infra.yaml`, `devops/k8s/migrate-job.yaml` |
-| Л.Ирмүүн | API Deployment (3 replica), Service, self-healing | `devops/k8s/deployment.yaml`, `devops/k8s/service.yaml` |
-| Э.Амарболд | Web Deployment, гаднаас хандах, нийт шалгалт | `devops/k8s/web-deployment.yaml`, `service.yaml`-ийн web хэсэг |
+## Хуваарилалт ба бодит оролцоо
 
-## Г.Нармандах — Infra — Хийгдсэн
+Анхны төлөвлөгөөнд Г.Нармандах infra ба migration Job, Л.Ирмүүн API Deployment/Service ба self-healing, Э.Амарболд web Deployment/Service ба нийт шалгалтыг тус тус хариуцахаар хуваарилсан. Энэ нь анхны даалгаврын хуваарилалт юм.
 
-**Branch:** `lab10/narmandakh-k8s-infra` · **Reviewer:** Л.Ирмүүн
+Одоогийн branch-ийн git түүхэд `infra.yaml`, `migrate-job.yaml`-ийн өмнөх commit бий; API, web manifest болон лабораторийн screenshot-ууд энэ ажлын эхэнд untracked байсан тул файл тус бүрийн анхны зохиогчийг git-ээр батлах боломжгүй. Энэ тайланг гүйцээх, одоогийн Minikube шалгалт, readiness хүсэлт болон тайлангийн шинэчлэлийг Г.Нармандах хийв. Screenshot-уудыг хэрэглэгч өөрөө авсан гэж мэдээлсэн. Бусдын ажлыг өөрийнх гэж тайлагнаагүй; анхны эзэмшигчийн хуваарилалтыг бодит хувь нэмрийн баталгаа гэж үзээгүй.
 
-### Юу хийсэн
+## Архитектур ба хэрэгжүүлэлт
 
-API нь PostgreSQL болон SMTP (Mailpit)-гүйгээр асахгүй. Тиймээс API-ийн Deployment-ээс өмнө түүний хамаарлыг Kubernetes-д бэлдэв. Compose-ийн тохиргоог (`devops/compose.lab09.yaml`) Kubernetes-ийн объект руу хөрвүүлсэн:
+`infra.yaml` нь `campusfind-config` ConfigMap, лабораторийн локал зориулалттай `campusfind-db` Secret, PostgreSQL Deployment/ClusterIP Service ба өгөгдөл хадгалах 1Gi PVC, Mailpit Deployment/Service үүсгэнэ. `migrate-job.yaml` нь `campusfind:lab10` image-ээс `npm run db:deploy`-г нэг удаа ажиллуулдаг Job. PostgreSQL бэлэн болмогц migration амжилттай дууссан.
 
-| Kubernetes объект | Compose-д юутай тэнцэх | Тайлбар |
-| --- | --- | --- |
-| ConfigMap `campusfind-config` | `api.environment` | Нууц биш тохиргоо (PORT, домэйн, SMTP host). API-ийн Deployment `envFrom`-оор уншина |
-| Secret `campusfind-db` | `POSTGRES_PASSWORD`, `DATABASE_URL` | Нууц утгыг ConfigMap-аас тусгаарлав. Зөвхөн локал лабын `local_dev_only` утга |
-| PersistentVolumeClaim `postgres-data` (1Gi) | `volumes: lab09_pg` | Pod дахин үүсэхэд өгөгдөл устахгүй |
-| Deployment + Service `postgres` | `postgres` сервис | `pg_isready` readiness probe. Кластер дотор `postgres:5432` нэрээр хандана |
-| Deployment + Service `mailpit` | `mailpit` сервис | SMTP 1025, вэб 8025 |
-| Job `campusfind-migrate` | — | `campusfind:lab10` image-ээр `npm run db:deploy` (Prisma migration) нэг удаа ажиллуулна |
+`deployment.yaml` нь API-г `campusfind-api` label-тэй гурван Pod болгон ажиллуулж, ConfigMap болон Secret-ээс орчны хувьсагч авна. `/api/v1/health/ready` readiness probe, `/api/v1/health` liveness probe ашиглана. `service.yaml` дахь `api` ClusterIP Service 3000 портыг API Pod-ууд руу чиглүүлнэ. Мөн `web` нь нэг replica-тай Vite Deployment; NodePort Service-ийн 5173 портод холбогдсон. Web-ийн `API_PROXY_TARGET` нь `http://api:3000`.
 
-Compose-д `depends_on: condition: service_healthy` хүлээлт байдаг бол Kubernetes-д ийм дараалал байхгүй. Иймд migration-ийг тусдаа Job болгож, Postgres бэлэн болоогүй үед `backoffLimit: 6`-ийн хүрээнд өөрөө дахин оролдохоор хийв. API Pod-ууд readiness probe (`/api/v1/health/ready`)-ээрээ DB бэлэн болохыг хүлээнэ (Ирмүүний хэсэг).
+## Гүйцэтгэл ба бодит үр дүн
 
-### Ажиллуулсан команд
+2026-12-04-ний шалгалтаар Minikube node `Ready`; API Deployment `3/3`, web `1/1`, PostgreSQL `1/1`, Mailpit `1/1` бэлэн байв. `postgres-data` PVC `Bound`, `campusfind-migrate` Job `Complete (1/1)` төлөвтэй байсан. Migration log-д `20261020000000_init` амжилттай хэрэглэгдэж, “All migrations have been successfully applied.” гэж гарсан. Бүрэн командын гаралт [final-verification.txt](../lab10/final-verification.txt)-д байна.
 
-```
-minikube start --driver=docker --cpus=2 --memory=4g
-minikube image build -t campusfind:lab10 .
-kubectl apply -f devops/k8s/infra.yaml
-kubectl wait --for=condition=ready pod -l app=postgres --timeout=180s
-kubectl apply -f devops/k8s/migrate-job.yaml
-kubectl wait --for=condition=complete job/campusfind-migrate --timeout=300s
-kubectl logs job/campusfind-migrate
-kubectl get pods,svc,pvc,job
-```
+Өмнөх self-healing туршилтаар `api-7968d7849f-7gglc` Pod-ийг устгахад deployment rollout дуусч, түүний оронд 6 секундийн настай шинэ Pod `api-7968d7849f-sqpwk` Running болсон. Үлдсэн хоёр Pod ажиллаж, API Deployment `3/3` болсон. Эхний ба дараах төлөв [narmandakh-self-healing.txt](../lab10/narmandakh-self-healing.txt)-д байна.
 
-### Үр дүн
-
-[Гаралт ирсний дараа бөглөнө: Pod-уудын төлөв, migration log-ийн мөр]
-
-[Бүтэн гаралт](../lab10/narmandakh-infra.txt)
-
-![Infra Pod-ууд ба migration](../lab10/00-infra-ready.png)
-
-## Л.Ирмүүн — API Deployment, Service, self-healing
-
-Төлөв: Хүлээгдэж байна
-
-## Э.Амарболд — Web, гаднаас хандах, нийт шалгалт
-
-Төлөв: Хүлээгдэж байна
+Одоогийн API Service рүү port-forward хийж `GET /api/v1/health/ready` хүсэлт явуулахад `{"data":{"status":"ready"}}` авсан. `api` Service-ийн гурван endpoint, `web` Service-ийн нэг endpoint байгааг шалгав. Хөтөчийн screenshot-д CampusFind нүүр хуудас харагдана. Docker driver дээр `minikube service web --url` terminal ажиллаж байх хугацаанд proxy URL өгөхийг сануулсан; browser-ийн бэлэн screenshot байгаа тул нэмэлт screenshot шаардлагагүй.
 
 ## Нотолгоо
 
-- `labs/lab10/01-apply-pods.png` — `kubectl apply`-ийн дараах 3 API Pod Running
-- `labs/lab10/02-self-healing.png` — Pod устгасны дараа шинэ Pod автоматаар үүссэн
-- `labs/lab10/03-app-browser.png` — CampusFind хөтөч дээр Minikube-ээс нээгдсэн
+- [00-infra-ready.png](../lab10/00-infra-ready.png) — PostgreSQL, Mailpit, migration Job, PVC.
+- [01-apply-pods.png](../lab10/01-apply-pods.png) — API гурван Pod бэлэн.
+- [02-self-healing.png](../lab10/02-self-healing.png) — Pod устгалын дараах автоматаар сэргэлт.
+- [03-app-browser.png](../lab10/03-app-browser.png) — CampusFind нүүр хуудас хөтөч дээр.
+- [narmandakh-infra.txt](../lab10/narmandakh-infra.txt), [narmandakh-self-healing.txt](../lab10/narmandakh-self-healing.txt), [final-verification.txt](../lab10/final-verification.txt) — командын гаралт.
 
-## Нийт дүгнэлт
+## Хязгаарлалт
 
-[Сүүлийн ээлжид бөглөнө]
+Web нь лабораторийн орчинд Vite development server-ээр ажиллаж байгаа. PostgreSQL credential нь зөвхөн локал лабораторийн утга. Сүүлийн Docker image build-ийн vulnerability мэдээллийг build-ийн бүрэн гаралтаас тоон утгаар сэргээх боломжгүй; build-аас vulnerability findings гарсан тул энэ image-ийн аюулгүй байдлын нарийвчилсан тоон дүгнэлт тайланд баталгаажаагүй үлдэв. Энэ нь бүрэн production security scan хийсэн гэсэн үг биш.
+
+## Дүгнэлт
+
+Compose дахь нэг үйлчилгээний урсгалыг Kubernetes объектуудад хувааснаар тохиргоо, нууц утга, persistent өгөгдөл, migration, API ба web-ийн сүлжээ тус тусын объект болж, replica удирдлагыг Deployment хариуцаж байна. API Pod-ийг гар аргаар устгасны дараа Kubernetes хүссэн replica тоог 3 болгон сэргээж, health probe-ууд бэлэн байдлыг ялгаж байгааг бодитоор ажиглав. Одоогийн кластер дээр API health болон web хандалт ажилласан. Энэ нь локал Minikube-ийн сургалтын баталгаа бөгөөд production орчны нөөцлөлт, ingress/TLS, image vulnerability-ийн нарийвчилсан үнэлгээг хамраагүй.
