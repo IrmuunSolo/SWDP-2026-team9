@@ -71,9 +71,17 @@ export const foundPostSchema = z
       });
   });
 export const createPostSchema = z.union([lostPostSchema, foundPostSchema]);
+export const photoSchema = z.object({
+  id: idSchema,
+  url: z.string(),
+  mimeType: z.enum(['image/jpeg', 'image/png']),
+  bytes: z.number(),
+});
 export const postSchema = z.object({
   id: idSchema,
   author: userSchema,
+  photos: z.array(photoSchema).max(3).optional(),
+  closedReason: z.string().nullable().optional(),
   type: z.enum(['LOST', 'FOUND']),
   status: z.enum(['ACTIVE', 'CLOSED', 'HIDDEN']),
   title: z.string(),
@@ -128,6 +136,8 @@ export const chatSchema = z.object({
   id: idSchema,
   postId: idSchema,
   participants: z.array(userSchema).length(2),
+  handoverId: idSchema.nullable().optional(),
+  claimVerified: z.boolean().optional(),
   createdAt: z.string().datetime(),
 });
 export const chatInputSchema = z.object({ postId: idSchema }).strict();
@@ -169,6 +179,7 @@ export const reportSchema = z.object({
   postId: idSchema,
   reason: z.string(),
   status: z.enum(['OPEN', 'RESOLVED']),
+  reportedAuthorId: idSchema.optional(),
   createdAt: z.string().datetime(),
 });
 export const moderationSchema = z
@@ -177,12 +188,7 @@ export const moderationSchema = z
 export const blockSchema = z
   .object({ blocked: z.boolean(), reason: z.string().trim().min(5).max(1000) })
   .strict();
-export const photoSchema = z.object({
-  id: idSchema,
-  url: z.string(),
-  mimeType: z.enum(['image/jpeg', 'image/png']),
-  bytes: z.number(),
-});
+
 export const errorSchema = z.object({
   error: z.object({
     code: z.string(),
@@ -210,7 +216,7 @@ export interface RouteContract {
   summary: string;
   input?: z.ZodTypeAny;
   query?: z.ZodTypeAny;
-  output: z.ZodTypeAny;
+  output: z.ZodTypeAny | 'binaryImage';
   success: number;
 }
 export const routes: RouteContract[] = [
@@ -397,7 +403,7 @@ export const routes: RouteContract[] = [
     access: 'MEMBER',
     status: 'planned',
     summary: 'Эрх шалгасан binary image; private filesystem',
-    output: photoSchema,
+    output: 'binaryImage',
     success: 200,
   },
   {

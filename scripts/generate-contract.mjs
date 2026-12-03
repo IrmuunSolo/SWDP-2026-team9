@@ -59,7 +59,7 @@ for (const r of routes) {
         schema: { type: 'integer', minimum: 1, maximum: 50, default: 20 },
       },
     );
-  const binary = r.id === 'getPhoto';
+  const binary = r.output === 'binaryImage';
   const op = {
     operationId: r.id,
     summary: r.summary,
@@ -106,6 +106,13 @@ for (const r of routes) {
       required: true,
       content: { 'application/json': { schema: schema(r.input) } },
     };
+  if (r.id === 'uploadPhoto')
+    op.parameters.push({
+      name: 'Idempotency-Key',
+      in: 'header',
+      required: false,
+      schema: { type: 'string', format: 'uuid' },
+    });
   if (r.id === 'uploadPhoto')
     op.requestBody = {
       required: true,

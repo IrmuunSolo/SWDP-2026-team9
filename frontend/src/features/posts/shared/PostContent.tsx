@@ -1,11 +1,16 @@
 import { CATEGORY_LABELS, LOCATION_LABELS, type PostView } from '@campusfind/contracts';
 
+import { UploadedPhoto } from './UploadedPhoto';
+import { Icon } from '../../../Icon';
 export function PostContent({ post, detail = false }: { post: PostView; detail?: boolean }) {
   return (
     <>
-      <span>
-        {post.type === 'LOST' ? 'Гээгдсэн' : 'Олдсон'} · {CATEGORY_LABELS[post.category]}
-      </span>
+      <div className="post-labels">
+        <span data-kind={post.type}>{post.type === 'LOST' ? 'Гээгдсэн' : 'Олдсон'}</span>
+        <span>
+          <Icon name={post.category === 'KEYS' ? 'key' : 'tag'} /> {CATEGORY_LABELS[post.category]}
+        </span>
+      </div>
       {detail ? (
         <h1>{post.title}</h1>
       ) : (
@@ -27,7 +32,18 @@ export function PostContent({ post, detail = false }: { post: PostView; detail?:
             : 'Эзэнтэй биечлэн уулзана'}
         </p>
       )}
-      {detail && <p className="muted">Зураг харах боломж хараахан бэлэн болоогүй байна.</p>}
+      {post.photos && (
+        <div className="photo-grid">
+          {(detail ? post.photos : post.photos.slice(0, 1)).map((p) => (
+            <div className="photo-item" key={p.id}>
+              <UploadedPhoto photoId={p.id} />
+            </div>
+          ))}
+        </div>
+      )}
+      {detail && !post.photos && (
+        <p className="muted">Зураг харах боломж хараахан бэлэн болоогүй байна.</p>
+      )}
     </>
   );
 }

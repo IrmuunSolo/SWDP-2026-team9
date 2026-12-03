@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type InputHTMLAttributes } from 'react';
 import { loginSchema, registerSchema, verifySchema } from '@campusfind/contracts';
-import { api, ApiError } from '../../api/client';
+import { announceSessionChange, api, ApiError } from '../../api/client';
 import { authError, ErrorNotice } from './Feedback';
 
 type Field = 'displayName' | 'studentCode' | 'email' | 'password' | 'passwordConfirm';
@@ -68,8 +68,10 @@ export function AuthPage({ register = false }: { register?: boolean }) {
     setPending(true);
     try {
       await api(register ? 'register' : 'login', { body: parsed.data });
-      if (!register) window.location.assign('/posts');
-      else {
+      if (!register) {
+        announceSessionChange();
+        window.location.assign('/posts');
+      } else {
         element.reset();
         setRegistered(true);
       }
@@ -117,7 +119,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
   return (
     <section className="auth-layout" aria-labelledby="auth-title">
       <aside className="auth-intro">
-        <span className="eyebrow">СУРГУУЛИЙН ХАМТ ОЛОНД</span>
+        <div className="still-life" aria-hidden="true" />
         <h2>
           Гээсэн зүйлээ.
           <br />
@@ -140,7 +142,6 @@ export function AuthPage({ register = false }: { register?: boolean }) {
         </ol>
       </aside>
       <div className="auth-card">
-        <span className="eyebrow">CAMPUSFIND · БАГ 9</span>
         <h1 id="auth-title">{registered ? 'И-мэйлээ шалгаарай' : title}</h1>
         {registered ? (
           <div className="auth-success">

@@ -16,3 +16,5 @@ Repo root: `npm run dev:web`. Эхлээд `npm ci`, `npm run db:generate`, `npm
 - `/posts/new/lost`, `/posts/new/found` — зар үүсгэх форм.
 
 Нэвтэрсний дараа болон зар нийтэлсний дараа `/posts` руу шилжинэ. Header-ийн брэнд, «Нүүр» холбоос `/` руу буцна.
+
+[Frontend хүлээлгэн өгөх](../docs/FRONTEND_COMPLETE.md) · [API хэрэгжүүлэх заавар](../docs/BACKEND_FRONTEND_HANDOFF.md)

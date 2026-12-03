@@ -64,22 +64,23 @@ export function HomePage({ member }: { member: boolean }) {
             Хэрхэн ашиглах вэ?
           </a>
         </div>
-        <aside className="home-purpose" aria-label="CampusFind-ийн зориулалт">
-          <div>
-            <span className="eyebrow">ГЭЭГДСЭН</span>
-            <h2>Эд зүйлээ гээсэн үү?</h2>
-            <p>Нэр, тайлбар, огноо болон байршлаар нь зар нийтэлж, бусдад танихад нь туслаарай.</p>
-          </div>
-          <div>
-            <span className="eyebrow">ОЛДСОН</span>
-            <h2>Эд зүйл олсон уу?</h2>
-            <p>
-              Олдсон зүйлийн мэдээлэл болон хүлээлгэн өгөх аргыг бүртгэж, эзэндээ хүрэхэд нь
-              туслаарай.
-            </p>
-          </div>
-        </aside>
+        <div className="still-life" aria-hidden="true" />
       </section>
+      <aside className="home-purpose" aria-label="CampusFind-ийн зориулалт">
+        <div>
+          <span className="eyebrow">ГЭЭГДСЭН</span>
+          <h2>Эд зүйлээ гээсэн үү?</h2>
+          <p>Нэр, тайлбар, огноо болон байршлаар нь зар нийтэлж, бусдад танихад нь туслаарай.</p>
+        </div>
+        <div>
+          <span className="eyebrow">ОЛДСОН</span>
+          <h2>Эд зүйл олсон уу?</h2>
+          <p>
+            Олдсон зүйлийн мэдээлэл болон хүлээлгэн өгөх аргыг бүртгэж, эзэндээ хүрэхэд нь
+            туслаарай.
+          </p>
+        </div>
+      </aside>
 
       <section id="how-it-works" className="home-section" aria-labelledby="how-title">
         <div className="home-section-heading">

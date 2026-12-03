@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { PublicUser } from '@campusfind/contracts';
-import { api, ApiError } from './api/client';
+import { idSchema, type PublicUser } from '@campusfind/contracts';
+import { api, ApiError, announceSessionChange, sessionPageId } from './api/client';
 import { AuthPage, VerifyPage } from './features/auth/AuthPage';
 import { authError, ErrorNotice } from './features/auth/Feedback';
 import { PostsPage } from './features/posts/PostsPage';
@@ -9,6 +9,11 @@ import { LostPostPage } from './features/posts/lost/LostPostPage';
 import { FoundPostPage } from './features/posts/found/FoundPostPage';
 import { HomePage } from './features/home/HomePage';
 
+import { ChatsPage, ChatPage } from './features/chat/ChatPages';
+import { NotificationsPage } from './features/notifications/NotificationsPage';
+import { ModerationPage } from './features/ModerationPage';
+
+import { Icon } from './Icon';
 export function App() {
   const [user, setUser] = useState<PublicUser | null>(null);
   const [loading, setLoading] = useState(true);
@@ -17,6 +22,19 @@ export function App() {
   const [loggingOut, setLoggingOut] = useState(false);
   const logoutPending = useRef(false);
   const path = window.location.pathname;
+  const chatId =
+    path.startsWith('/chats/') && idSchema.safeParse(path.slice(7)).success
+      ? path.slice(7)
+      : undefined;
+  const featureTitle = chatId
+    ? 'Хувийн чат'
+    : (
+        {
+          '/chats': 'Миний чатууд',
+          '/notifications': 'Мэдэгдэл',
+          '/admin/reports': 'Зөрчлийн мэдээлэл',
+        } as Record<string, string>
+      )[path];
   const authPath = path === '/login' || path === '/register';
   const publicPath = path === '/' || authPath || path === '/verify-email';
   const knownPath =
@@ -28,7 +46,9 @@ export function App() {
       '/verify-email',
       '/posts/new/lost',
       '/posts/new/found',
-    ].includes(path) || /^\/posts\/[^/]+$/.test(path);
+    ].includes(path) ||
+    !!featureTitle ||
+    /^\/posts\/[^/]+$/.test(path);
 
   useEffect(() => {
     let live = true;
@@ -59,8 +79,22 @@ export function App() {
     function expired() {
       window.location.replace('/login?reason=session-expired');
     }
+    const channel =
+      typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('campusfind-session');
+    if (channel)
+      channel.onmessage = (event) => {
+        if (event.data !== sessionPageId) window.location.reload();
+      };
+    function restore(event: PageTransitionEvent) {
+      if (event.persisted) window.location.reload();
+    }
+    window.addEventListener('pageshow', restore);
     window.addEventListener('campusfind:session-expired', expired);
-    return () => window.removeEventListener('campusfind:session-expired', expired);
+    return () => {
+      channel?.close();
+      window.removeEventListener('pageshow', restore);
+      window.removeEventListener('campusfind:session-expired', expired);
+    };
   }, []);
 
   useEffect(() => {
@@ -74,8 +108,8 @@ export function App() {
             : path === '/'
               ? 'Нүүр хуудас'
               : 'Гээгдсэн ба олдсон эд зүйлс';
-    document.title = `${title} · CampusFind`;
-  }, [path]);
+    document.title = `${featureTitle || (!knownPath ? 'Хуудас олдсонгүй' : title)} · CampusFind`;
+  }, [path, featureTitle, knownPath]);
 
   let page;
   if (!knownPath)
@@ -116,9 +150,14 @@ export function App() {
         </div>
       </section>
     );
+  else if (chatId) page = <ChatPage key={user.id + chatId} user={user} chatId={chatId} />;
+  else if (path === '/chats') page = <ChatsPage key={user.id} user={user} />;
+  else if (path === '/notifications') page = <NotificationsPage key={user.id} />;
+  else if (path === '/admin/reports') page = <ModerationPage user={user} />;
   else if (path === '/posts/new/lost') page = <LostPostPage />;
   else if (path === '/posts/new/found') page = <FoundPostPage />;
-  else if (/^\/posts\/[^/]+$/.test(path)) page = <PostDetailPage postId={path.split('/')[2]} />;
+  else if (/^\/posts\/[^/]+$/.test(path))
+    page = <PostDetailPage user={user} postId={path.split('/')[2]} />;
   else page = <PostsPage />;
 
   async function logout() {
@@ -128,6 +167,7 @@ export function App() {
     setError('');
     try {
       await api('logout');
+      announceSessionChange();
       window.location.replace('/login');
     } catch (e) {
       setError(authError(e));
@@ -144,21 +184,31 @@ export function App() {
       <header className="site-header">
         <a className="brand" href="/" aria-label="CampusFind нүүр хуудас">
           <span className="brand-mark" aria-hidden="true">
-            C.
+            <Icon name="pin" />
           </span>
           CampusFind
         </a>
         <nav aria-label="Үндсэн цэс">
           <a href="/" aria-current={path === '/' ? 'page' : undefined}>
-            Нүүр
+            <Icon name="home" /> Нүүр
           </a>
           {loading ? (
             <span className="muted">Түр хүлээнэ үү…</span>
           ) : user ? (
             <>
               <a href="/posts" aria-current={path.startsWith('/posts') ? 'page' : undefined}>
-                Зарууд
+                <Icon name="posts" /> Зарууд
               </a>
+              <a href="/chats" aria-current={path.startsWith('/chats') ? 'page' : undefined}>
+                <Icon name="chat" /> Чат
+              </a>
+              <a
+                href="/notifications"
+                aria-current={path === '/notifications' ? 'page' : undefined}
+              >
+                <Icon name="bell" /> Мэдэгдэл
+              </a>
+              {user.role === 'ADMIN' && <a href="/admin/reports">Зөрчил</a>}
               <div className="user-summary">
                 <strong>{user.displayName}</strong>
                 <small>{user.studentCodeMasked}</small>

@@ -65,7 +65,11 @@ export function PostForm({ type }: { type: 'LOST' | 'FOUND' }) {
       const body = new FormData();
       body.append('file', selection.file);
       try {
-        const photo = await api<{ id: string }>('uploadPhoto', { params: { postId }, body });
+        const photo = await api<{ id: string }>('uploadPhoto', {
+          params: { postId },
+          body,
+          uploadKey: selection.key,
+        });
         updatePhotos(
           selections.current.map((p) =>
             p.key === selection.key ? { ...p, photoId: photo.id, error: undefined } : p,

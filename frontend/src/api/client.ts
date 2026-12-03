@@ -10,6 +10,13 @@ export class ApiError extends Error {
     super(message);
   }
 }
+export const sessionPageId = crypto.randomUUID();
+export function announceSessionChange() {
+  if (typeof BroadcastChannel === 'undefined') return;
+  const channel = new BroadcastChannel('campusfind-session');
+  channel.postMessage(sessionPageId);
+  channel.close();
+}
 // All feature modules call this adapter; cookie is HttpOnly, never in localStorage.
 export async function api<T>(
   id: string,
@@ -18,6 +25,7 @@ export async function api<T>(
     params?: Record<string, string>;
     query?: Record<string, string | number>;
     signal?: AbortSignal;
+    uploadKey?: string;
   } = {},
 ): Promise<T> {
   const route = routes.find((r) => r.id === id);
@@ -34,10 +42,14 @@ export async function api<T>(
     response = await fetch('/api/v1' + path + (query.size ? '?' + query : ''), {
       method: route.method.toUpperCase(),
       credentials: 'include',
+      cache: 'no-store',
       signal: options.signal,
       headers: {
         ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
         'X-CampusFind': 'web',
+        ...(id === 'uploadPhoto' && options.uploadKey
+          ? { 'Idempotency-Key': options.uploadKey }
+          : {}),
       },
       ...(options.body === undefined
         ? {}
@@ -49,8 +61,7 @@ export async function api<T>(
   }
   if (response.status === 401 && id !== 'login' && id !== 'me')
     window.dispatchEvent(new Event('campusfind:session-expired'));
-  // OpenAPI defines getPhoto as binary, unlike the reserved route.output metadata.
-  if (response.ok && id === 'getPhoto') {
+  if (response.ok && route.output === 'binaryImage') {
     const blob = await response.blob();
     if (!['image/jpeg', 'image/png'].includes(blob.type))
       throw new ApiError(response.status, 'Зургийн хариу тохирохгүй байна.');
@@ -63,6 +74,13 @@ export async function api<T>(
     throw new ApiError(response.status, 'Серверийн хариуг уншиж чадсангүй. Дахин оролдоно уу.');
   }
   if (!response.ok) {
+    if (
+      response.status === 403 &&
+      result?.error?.code === 'ACCOUNT_UNAVAILABLE' &&
+      id !== 'me' &&
+      id !== 'login'
+    )
+      window.dispatchEvent(new Event('campusfind:session-expired'));
     throw new ApiError(
       response.status,
       typeof result?.error?.message === 'string' ? result.error.message : 'Хүсэлт амжилтгүй',
@@ -71,11 +89,13 @@ export async function api<T>(
       Array.isArray(result?.error?.details)
         ? result.error.details.filter(
             (d: { path?: unknown; message?: unknown }) =>
-              Array.isArray(d?.path) && typeof d?.message === 'string',
+              d && Array.isArray(d.path) && typeof d?.message === 'string',
           )
         : undefined,
     );
   }
+  if (route.output === 'binaryImage')
+    throw new ApiError(response.status, 'Зургийн хариу буруу байна.');
   const parsed = route.output.safeParse(result?.data);
   if (!parsed.success)
     throw new ApiError(response.status, 'Серверийн хариу тохирохгүй байна. Дахин оролдоно уу.');

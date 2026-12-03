@@ -114,3 +114,5 @@ npm.cmd test
 | Лаб 7 | [Lab7_report_team9.pdf](labs/docx/Lab7_report_team9.pdf) |
 
 Нэмэлт баримт: [Sprint 1](<labs/docx/Sprint 1.md>).
+
+[Frontend хүлээлгэн өгөх](docs/FRONTEND_COMPLETE.md) · [API хэрэгжүүлэх заавар](docs/BACKEND_FRONTEND_HANDOFF.md)
