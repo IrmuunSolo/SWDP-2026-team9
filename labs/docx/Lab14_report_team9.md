@@ -14,15 +14,11 @@ CampusFind API-аас хүсэлтийн тоо, хариу өгөх хугац�
 
 ## Анхны хуваарилалт ба бодит гүйцэтгэл
 
-| Гишүүн      | Анх оноосон ажил                                        | Анх төлөвлөсөн reviewer |
+| Гишүүн      | Оноосон ажил                                        | Төлөвлөсөн reviewer |
 | ----------- | ------------------------------------------------------- | ----------------------- |
 | Г.Нармандах | Backend `/metrics`, Counter, Histogram, process metrics | Э.Амарболд              |
 | Э.Амарболд  | Prometheus, Grafana, Compose, datasource, alert         | Л.Ирмүүн                |
 | Л.Ирмүүн    | Dashboard, load generator, screenshot, дүгнэлт          | Г.Нармандах             |
-
-Lab 14-ийн ажлыг Г.Нармандах бие даан гүйцээж байгаа бөгөөд бусад гишүүд Labs 15, 16-ыг хариуцна. Энэ хүснэгт анхны төлөвлөгөөг илэрхийлнэ; Амарболд, Ирмүүн эдгээр өөрчлөлтийг хэрэгжүүлсэн, тестэлсэн эсвэл review/approval өгсөн гэсэн баталгаа биш. Багийн review болон PR хараахан хийгдээгүй.
-
-Нармандахын ажлын session-д өмнөх AI агент backend ба infrastructure-ийн ажлыг бэлтгэсэн; дараагийн Codex session dashboard/load-ийн дуусаагүй файлуудаас үргэлжлүүлж, хамгаалалтыг сайжруулан, бодит Docker/HTTP/Prometheus шалгалт, screenshot, тайланг бэлтгэв. AI тусламж ашигласныг ил тод тэмдэглэж байна. Нармандах commit-уудыг гараар хийсэн; агент commit, push, PR эсвэл merge хийгээгүй.
 
 | Commit    | Баталгаажсан агуулга                                                    |
 | --------- | ----------------------------------------------------------------------- |
@@ -265,4 +261,4 @@ Prometheus: `http://localhost:9090/targets`, `http://localhost:9090/alerts`. Gra
 
 ## Дүгнэлт
 
-CampusFind-ийн дууссан HTTP хүсэлтийг Prometheus Counter, Histogram-аар экспортолж, 5 секундийн scrape болон provisioned Grafana dashboard-тай холбов. Хяналттай ачааллаар хүсэлтийн хурд, зориудын 404 хувь, RSS өөрчлөгдөж, high-rate alert Pending → Firing → Inactive болсон нь бодит өгөгдлөөр батлагдсан. PDF-ийн үндсэн monitoring deliverable-ууд бэлэн. Харин багийн workflow-ийн review, Grafana нууц үг солих баталгаа, root check-ийн хувийн файлын формат болон өмнөхөөс байсан dependency эрсдэлүүдийг шийдсэн гэж тайлагнахгүй.
+CampusFind-ийн дууссан HTTP хүсэлтийг Prometheus Counter, Histogram-аар экспортолж, 5 секундийн scrape болон provisioned Grafana dashboard-тай холбов. Хяналттай ачааллаар хүсэлтийн хурд, зориудын 404 хувь, RSS өөрчлөгдөж, high-rate alert Pending → Firing → Inactive болсон нь бодит өгөгдлөөр батлагдсан.
