@@ -1,0 +1,56 @@
+Лаб 14 — 3-р шатны үргэлжлүүлсэн ажлын тэмдэглэл
+Огноо: 2026-12-08 (Asia/Ulaanbaatar). JSON evidence цаг UTC.
+
+Эхлэх үеийн branch: lab14/narmandakh-metrics-endpoint.
+origin/main: 6146ce9. Fetch болон сүүлийн 50 PR-ийг шалгахад Lab 14 PR байгаагүй.
+1-р шат: ef0f62c; 2-р шат: 78df76a — өмнө нь commit хийгдсэн.
+Өмнөх агентын dashboard/load/idle файлуудаас үргэлжлүүлэв.
+Хуучин 03-dashboard-idle.png, phase3-idle.txt, phase3-load.txt-ийг хэвээр үлдээв.
+Энэ удаагийн харьцуулалтад 03-dashboard-idle-resumed.png, 04-dashboard-load.png,
+phase3-verification.txt, phase3-load-resumed.txt-ийг хамт хэрэглэнэ.
+
+Бодит гүйцэтгэл: Нармандахын хүсэлтээр Codex тусламжтай үргэлжлүүлэв.
+Амарболд, Ирмүүн хэрэгжүүлсэн, review хийсэн, зөвшөөрсөн гэж тооцохгүй.
+Анхны үүрэг: Нармандах backend metrics; Амарболд infrastructure;
+Ирмүүн dashboard/load. Бусад гишүүд Labs 15, 16-ыг хариуцна.
+
+Өөрчлөлт:
+- Dashboard 4 panel, 5s refresh, Last 15 minutes, provisioned UID campusfind-api.
+- Query бүр campusfind-api job-оор хязгаарлагдсан, up=0/missing үед хоосон.
+- Error ratio: traffic байхад л 0-error series-ийг 0 гэж үзнэ;
+  denominator=0/missing үед утга үзүүлэхгүй. Хэмжилтгүйг амжилт гэж үзэхгүй.
+- Load зөвхөн localhost/loopback:13000, GET, redirect дагахгүй,
+  1–10000 хүсэлт, дор хаяж 50ms завсарлага, 5s timeout.
+- Замууд: /api/v1/health, /api/v1/health/ready, /does-not-exist.
+
+Дахин ажиллуулах:
+colima start --profile lab14
+docker --context colima-lab14 compose -p campusfind-lab14 -f devops/compose.lab09.yaml -f devops/compose.lab14.yaml up -d --wait
+node labs/lab14/load.mjs 1800 50
+Dashboard: http://localhost:3001/d/campusfind-api/campusfind-api
+Alerts: http://localhost:9090/alerts
+
+docker --context colima-lab14 cp labs/lab14/dashboard.promql.test.json campusfind-lab14-prometheus-1:/tmp/lab14-promql-tests.json
+docker --context colima-lab14 exec campusfind-lab14-prometheus-1 promtool test rules /tmp/lab14-promql-tests.json
+
+Шалгалтын хязгаарлалт:
+- npm run check: build давсан; untracked Claude outputs/TEAM9_LABS_1-13_TAILBAR.md
+  формат таарахгүйгээс exit 1. Хэрэглэгчийн энэ файлыг өөрчлөөгүй.
+- Git-д бүртгэлтэй файлуудын формат болон шинэ dashboard/load формат тусдаа давсан.
+- npm test эхлээд sandbox listen EPERM; зөвшөөрөлтэй дахин ажиллуулж давсан.
+- npm run lint, contract:check, check:plan, check:layout давсан.
+- Integration нь өмнөх 1-р шатны image дотор campusfind_test DB дээр ажилласан.
+  Энэ шат backend код өөрчлөөгүй. Үндсэн DB-д test өгөгдөл бичээгүй.
+- PromQL-ийн missing/zero/healthy/errors/down 5 нөхцөл promtool-оор давсан.
+- Remote CI, багийн review хийгдээгүй. Commit/push/PR үүсгээгүй.
+- Grafana-ийн анхны нэвтрэлт ажиллаж байна: хувийн шинэ нууц үг тохируулах
+  гарын авлагын алхам үлдсэн. Session болон credential repository-д хадгалаагүй.
+- 4-р шатны эцсийн тайлан, бүрэн audit нь 3-р шатны manual commit-ийн дараа.
+
+Хэмжилтийг тайлбарлах:
+Idle үед Docker healthcheck өөрөө ойролцоогоор 0.2 хүсэлт/секунд үүсгэнэ.
+Load-ийн 404 нь зориудын замаас гарсан; серверийн 5xx алдаа гэж тайлбарлахгүй.
+p95 ≈4.75ms нь 5ms-ийн эхний histogram bucket дэх interpolation;
+яг хэмжсэн бүх хүсэлтийн 95-р percentile гэж хэт нарийвчлан дүгнэхгүй.
+Alert-ийн rate нь 1 минутын цонхтой тул load зогсоод шууд арилахгүй.
+Screenshot-ууд Chrome-оор бодит Grafana/Prometheus UI-гаас авсан.

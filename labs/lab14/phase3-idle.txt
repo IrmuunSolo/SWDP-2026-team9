@@ -1,0 +1,4 @@
+{"query":"route request rate (req/s)","metric":{"route":"/api/v1/health/ready"},"value":"0.20465877800104187"}
+{"query":"HTTP latency p95 (seconds)","value":"0.00475"}
+{"query":"4xx/5xx ratio (fraction)","value":"0"}
+{"query":"process resident memory (bytes)","metric":{"__name__":"process_resident_memory_bytes","instance":"api:3000","job":"campusfind-api"},"value":"109461504"}

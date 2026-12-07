@@ -1,0 +1,25 @@
+Target: http://localhost:13000
+Started: 2026-12-07T16:25:44.494Z
+Requests: 1800; interval: 50 ms; sequential GET
+Completed 100/1800
+Completed 200/1800
+Completed 300/1800
+Completed 400/1800
+Completed 500/1800
+Completed 600/1800
+Completed 700/1800
+Completed 800/1800
+Completed 900/1800
+Completed 1000/1800
+Completed 1100/1800
+Completed 1200/1800
+Completed 1300/1800
+Completed 1400/1800
+Completed 1500/1800
+Completed 1600/1800
+Completed 1700/1800
+Completed 1800/1800
+Finished: 2026-12-07T16:27:20.901Z
+Attempted: 1800; HTTP responses: 1800; failures: 0
+Status distribution: 200: 1200, 404: 600
+Elapsed: 96.4 s; achieved rate: 18.67 requests/s
