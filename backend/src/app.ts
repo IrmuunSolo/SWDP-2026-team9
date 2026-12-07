@@ -11,10 +11,12 @@ import { resolve } from 'node:path';
 import { REPOSITORY_ROOT } from './environment';
 import { AppModule } from './app.module';
 import { ApiExceptionFilter } from './common/http';
+import { configureMetrics } from './common/metrics';
 import { readConfig } from './config';
 export function configureApp(app: INestApplication) {
   const config = readConfig();
   app.setGlobalPrefix('api/v1');
+  configureMetrics(app);
   app.enableShutdownHooks();
   app.use(helmet());
   app.use(cookieParser());
