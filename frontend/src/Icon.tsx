@@ -9,6 +9,12 @@ const shapes = {
   key: 'M15 3a6 6 0 1 1-4 10L4 20H2v-4l7-7a6 6 0 0 1 6-6Z M16 7h1',
   tag: 'M3 4h9l9 9-8 8-10-10z M7 8h1',
   archive: 'M3 4h18v5H3z M5 9v12h14V9 M10 13h4',
+  arrowLeft: 'M20 12H4m7-7-7 7 7 7',
+  send: 'M22 2 7 13m15-11-7 20-4-9-9-4 20-7Z',
+  userCode: 'M4 5h16v14H4zM8 9h1m-1 4h3m3-4h3m-3 4h3',
+  handover: 'M4 7h15m-4-4 4 4-4 4m5 6H5m4-4-4 4 4 4',
+  link: 'M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2m3 5a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2',
+  close: 'm6 6 12 12m0-12L6 18',
 } as const;
 export function Icon({ name }: { name: keyof typeof shapes }) {
   return (

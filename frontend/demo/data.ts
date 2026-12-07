@@ -226,7 +226,8 @@ export function seedDemo(): DemoState {
       handoverId: null,
     }),
   );
-  const [chat] = chats;
+  const [chat, headphoneChat] = chats;
+  const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
   return {
     accounts,
     posts,
@@ -251,14 +252,21 @@ export function seedDemo(): DemoState {
         chatId: chat.id,
         senderId: chat.claimantId,
         body: 'Сайн байна уу, миний түлхүүр байж магадгүй.',
-        createdAt: ago(0),
+        createdAt: minutesAgo(14),
       },
       {
         id: randomUUID(),
         chatId: chat.id,
         senderId: chat.finderId,
         body: 'Сайн уу. Оосрын өнгийг баталгаажуулаарай.',
-        createdAt: timestamp(),
+        createdAt: minutesAgo(6),
+      },
+      {
+        id: randomUUID(),
+        chatId: headphoneChat.id,
+        senderId: headphoneChat.finderId,
+        body: 'Чихэвчийг төв байрны жижүүрт өгсөн. Өдөр очоод асуугаарай.',
+        createdAt: minutesAgo(75),
       },
     ],
     comments: [

@@ -9,7 +9,7 @@ import { LostPostPage } from './features/posts/lost/LostPostPage';
 import { FoundPostPage } from './features/posts/found/FoundPostPage';
 import { HomePage } from './features/home/HomePage';
 
-import { ChatsPage, ChatPage } from './features/chat/ChatPages';
+import { ChatWorkspace } from './features/chat/ChatPages';
 import { NotificationsPage } from './features/notifications/NotificationsPage';
 import { ModerationPage } from './features/ModerationPage';
 
@@ -150,8 +150,8 @@ export function App() {
         </div>
       </section>
     );
-  else if (chatId) page = <ChatPage key={user.id + chatId} user={user} chatId={chatId} />;
-  else if (path === '/chats') page = <ChatsPage key={user.id} user={user} />;
+  else if (chatId || path === '/chats')
+    page = <ChatWorkspace key={user.id} user={user} initialChatId={chatId} />;
   else if (path === '/notifications') page = <NotificationsPage key={user.id} />;
   else if (path === '/admin/reports') page = <ModerationPage user={user} />;
   else if (path === '/posts/new/lost') page = <LostPostPage />;
