@@ -156,6 +156,22 @@ const items: [string, string, (typeof CATEGORIES)[number], (typeof LOCATIONS)[nu
   ['Ногоон хавтас', 'Ном буцаах ширээн дээр орхисон.', 'DOCUMENTS', 'LIBRARY'],
 ];
 
+const seedPhotoFiles: Readonly<Record<string, string>> = {
+  'Цэнхэр усны сав': 'Blue_Water_Bottle.png',
+  'Цагаан чихэвч': 'White headphones.jpg',
+  'Математикийн дэвтэр': 'mathematic notebook.jpg',
+  'Саарал ороолт': 'Grey Scarf.jpg',
+  'Оюутны үнэмлэхний гэр': 'Student ID Card Holder.jpg',
+  'Хар шүхэр': 'Black Umbrella.jpg',
+  'Цэнэглэгч кабель': 'Charging cable.jpg',
+  'Дугуйн түгжээний түлхүүр': 'Bicycle lock key.jpg',
+  'Картны бор түрийвч': 'Brown card wallet.jpg',
+  'Саарал USB флаш': 'Gray USB flash drive.jpg',
+  'Ногоон бээлий': 'Green Gloves.jpg',
+  'Утасны жижиг цэнэглэгч': 'Small phone charger.jpg',
+  'Шар оосортой түлхүүр': 'Key with a yellow strap.jpg',
+};
+
 export function seedDemo(): DemoState {
   const sharedPassword = passwordDigest(demoPassword);
   const accounts = people.map((name, i) =>
@@ -188,13 +204,15 @@ export function seedDemo(): DemoState {
       guardLocation: guard ? location : null,
     };
   });
-  const photos = [
-    photoRecord(
-      posts[0].id,
-      'image/jpeg',
-      readFileSync(new URL('../src/assets/campus-still-life.jpg', import.meta.url)),
-    ),
-  ];
+  const photos = posts.flatMap((post) => {
+    const filename = seedPhotoFiles[post.title];
+    if (!filename) return [];
+    const mimeType = filename.endsWith('.png') ? 'image/png' : 'image/jpeg';
+    const content = readFileSync(
+      new URL(`./photos/${encodeURIComponent(filename)}`, import.meta.url),
+    );
+    return [photoRecord(post.id, mimeType, content)];
+  });
   const chats = [0, 2].map(
     (i): Chat => ({
       id: randomUUID(),

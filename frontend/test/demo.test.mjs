@@ -96,6 +96,14 @@ test(
     assert.equal(seed.meta.total, 20);
     assert.equal(new Set(seed.items.map(({ author }) => author.id)).size, 10);
     const [found] = seed.items;
+    assert.equal(seed.items.filter(({ photos }) => photos.length === 1).length, 13);
+    assert.deepEqual(found.photos, []);
+    const bottle = seed.items.find(({ title }) => title === 'Цэнхэр усны сав');
+    const bottlePhoto = await claimant.call('getPhoto', {
+      params: { photoId: bottle.photos[0].id },
+    });
+    assert.equal(bottlePhoto.type, 'image/png');
+    assert.equal(bottlePhoto.size, bottle.photos[0].bytes);
     assert.equal(found.author.id, finderId);
     assert.equal(found.type, 'FOUND');
 
