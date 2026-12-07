@@ -1,0 +1,17 @@
+{
+  "retrievedDate": "2026-12-08",
+  "files": [
+    {
+      "title": "Sommerville 10th Global Edition, ISBN 9781292096131",
+      "sha256": "b0033028cea9a169a74a40be3a724eb4a913dc35633406493d903c5c8cea0759",
+      "bytes": 11367031,
+      "redistributed": false
+    },
+    {
+      "title": "OWASP official GitHub 2025 release",
+      "sha256": "eee39216f0e6750fe08f11d17beb1b7e132557db3ed87dcd389cd3d035c4a4c1",
+      "bytes": 8768341,
+      "redistributed": false
+    }
+  ]
+}
