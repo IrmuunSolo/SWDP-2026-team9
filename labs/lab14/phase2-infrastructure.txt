@@ -1,0 +1,24 @@
+NAME                            IMAGE                    COMMAND                  SERVICE      CREATED              STATUS                        PORTS
+campusfind-lab14-api-1          campusfind:lab09         "docker-entrypoint.s…"   api          About a minute ago   Up About a minute (healthy)   5173/tcp, 127.0.0.1:13000->3000/tcp
+campusfind-lab14-grafana-1      grafana/grafana:12.1.0   "/run.sh"                grafana      About a minute ago   Up About a minute             127.0.0.1:3001->3000/tcp
+campusfind-lab14-mailpit-1      axllent/mailpit:v1.27    "/mailpit"               mailpit      2 minutes ago        Up 2 minutes (healthy)        1025/tcp, 1110/tcp, 127.0.0.1:18025->8025/tcp
+campusfind-lab14-postgres-1     postgres:17-alpine       "docker-entrypoint.s…"   postgres     2 minutes ago        Up 2 minutes (healthy)        5432/tcp
+campusfind-lab14-prometheus-1   prom/prometheus:v3.5.0   "/bin/prometheus --c…"   prometheus   About a minute ago   Up About a minute             127.0.0.1:9090->9090/tcp
+campusfind-lab14-web-1          campusfind:lab09         "docker-entrypoint.s…"   web          About a minute ago   Up About a minute             3000/tcp, 127.0.0.1:15173->5173/tcp
+campusfind-lab14_lab09_pg
+campusfind-lab14_lab14_grafana
+campusfind-lab14_lab14_prometheus
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/alert.rules.yml
+  SUCCESS: 2 rules found
+
+Checking /etc/prometheus/alert.rules.yml
+  SUCCESS: 2 rules found
+
+campusfind-api	up	http://api:3000/metrics
+CampusFindApiDown	inactive	up{job="campusfind-api"} == 0
+CampusFindHighRequestRate	inactive	sum(rate(http_requests_total[1m])) > 5
+{"details":{"application":"Prometheus","features":{"rulerApiEnabled":false}},"message":"Successfully queried the Prometheus API.","status":"OK"}
