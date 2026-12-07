@@ -1,0 +1,182 @@
+[
+  {
+    "mergedAt": "2026-12-07T16:56:48Z",
+    "number": 45,
+    "title": "Lab14/narmandakh metrics endpoint",
+    "firstCommitAt": "2026-12-07T15:29:08Z"
+  },
+  {
+    "mergedAt": "2026-12-03T18:17:33Z",
+    "number": 44,
+    "title": "Lab10/narmandakh k8s infra",
+    "firstCommitAt": "2026-11-26T15:22:34Z"
+  },
+  {
+    "mergedAt": "2026-12-03T18:17:23Z",
+    "number": 43,
+    "title": "feat(lab13): add reviewed secret answer hashing",
+    "firstCommitAt": "2026-12-03T17:55:02Z"
+  },
+  {
+    "mergedAt": "2026-12-03T18:39:41Z",
+    "number": 42,
+    "title": "CampusFind frontend — зар, чат, хүлээлцэх, moderation UI ба backend хүлээлгэн өгөх",
+    "firstCommitAt": "2026-12-01T07:18:41Z"
+  },
+  {
+    "mergedAt": "2026-12-01T04:37:02Z",
+    "number": 41,
+    "title": "docs(lab12): багийн тайланг ойлгомжтой болгох",
+    "firstCommitAt": "2026-12-01T04:35:23Z"
+  },
+  {
+    "mergedAt": "2026-12-01T04:17:33Z",
+    "number": 40,
+    "title": "test(lab11): contracts тест ба CI нэгтгэл",
+    "firstCommitAt": "2026-12-01T04:08:09Z"
+  },
+  {
+    "mergedAt": "2026-11-29T14:29:35Z",
+    "number": 39,
+    "title": "test(lab11): frontend postUi unit тест нэмэх",
+    "firstCommitAt": "2026-11-26T15:22:34Z"
+  },
+  {
+    "mergedAt": "2026-12-03T18:40:02Z",
+    "number": 38,
+    "title": "feat(lab13): integrate reviewed login lockout policy into AuthService",
+    "firstCommitAt": "2026-11-26T15:22:34Z"
+  },
+  {
+    "mergedAt": "2026-11-29T14:25:50Z",
+    "number": 37,
+    "title": "test(lab11): unit tests for AuthService.login with mocked database",
+    "firstCommitAt": "2026-11-26T15:22:34Z"
+  },
+  {
+    "mergedAt": "2026-12-01T04:26:29Z",
+    "number": 36,
+    "title": "docs(lab12): add Narmandakh backend section to report",
+    "firstCommitAt": "2026-11-26T15:22:39Z"
+  },
+  {
+    "mergedAt": "2026-11-29T14:08:56Z",
+    "number": 35,
+    "title": "feat(lab13): бүртгэлийн validation, AI review ба тест",
+    "firstCommitAt": "2026-11-24T07:02:45Z"
+  },
+  {
+    "mergedAt": "2026-11-23T17:05:52Z",
+    "number": 34,
+    "title": "docs(labs): add team guides and task allocation for remaining labs",
+    "firstCommitAt": "2026-11-23T17:02:33Z"
+  },
+  {
+    "mergedAt": "2026-11-23T17:06:44Z",
+    "number": 33,
+    "title": "chore(lab12): remediate dependencies and enforce ESLint in CI",
+    "firstCommitAt": "2026-11-23T17:02:18Z"
+  },
+  {
+    "mergedAt": "2026-11-24T06:45:37Z",
+    "number": 32,
+    "title": "feat(lab13): AI-assisted login lockout policy with review and tests",
+    "firstCommitAt": "2026-11-23T16:03:32Z"
+  },
+  {
+    "mergedAt": "2026-11-23T16:26:20Z",
+    "number": 31,
+    "title": "fix(lab12): resolve backend static analysis findings",
+    "firstCommitAt": "2026-11-23T14:19:48Z"
+  },
+  {
+    "mergedAt": "2026-11-17T05:43:13Z",
+    "number": 30,
+    "title": "docs: лабын дугаарыг 8→9, 11→12 болгон засах",
+    "firstCommitAt": "2026-11-17T05:40:24Z"
+  },
+  {
+    "mergedAt": "2026-11-15T18:17:56Z",
+    "number": 29,
+    "title": "chore(lab11): ESLint суурь ба Ирмүүний frontend засвар",
+    "firstCommitAt": "2026-11-15T18:01:38Z"
+  },
+  {
+    "mergedAt": "2026-11-15T16:44:31Z",
+    "number": 28,
+    "title": "feat(frontend): 10–11-р долоо хоногийн зар, зураг ба хайлтын UI",
+    "firstCommitAt": "2026-11-15T16:41:01Z"
+  },
+  {
+    "mergedAt": "2026-11-03T04:09:32Z",
+    "number": 27,
+    "title": "Lab08/backend verification",
+    "firstCommitAt": "2026-11-02T07:22:14Z"
+  },
+  {
+    "mergedAt": "2026-10-30T16:41:30Z",
+    "number": 26,
+    "title": "chore(lab08): Docker image, container HOST тохиргоо ба build нотолгоо",
+    "firstCommitAt": "2026-10-30T16:35:59Z"
+  },
+  {
+    "mergedAt": "2026-10-22T15:21:20Z",
+    "number": 25,
+    "title": "feat(frontend): homepage, auth урсгал ба багийн интеграцийн заавар",
+    "firstCommitAt": "2026-10-22T14:46:02Z"
+  },
+  {
+    "mergedAt": "2026-10-20T05:27:02Z",
+    "number": 24,
+    "title": "docs: одоогийн бүтцэд тулгуурлан багийн зааврыг цэгцлэх",
+    "firstCommitAt": "2026-10-20T05:25:36Z"
+  },
+  {
+    "mergedAt": "2026-10-20T05:13:54Z",
+    "number": 23,
+    "title": "Төслийн суурь бүтэц, багийн заавар, лабораторийн тайлангууд",
+    "firstCommitAt": "2026-10-20T05:10:00Z"
+  },
+  {
+    "mergedAt": "2026-10-18T18:36:55Z",
+    "number": 22,
+    "title": "Лаб 7 CampusFind төсөлд CI pipeline нэмэх",
+    "firstCommitAt": "2026-10-18T17:52:31Z"
+  },
+  {
+    "mergedAt": "2026-10-11T17:34:37Z",
+    "number": 21,
+    "title": "feat: add private-chat greeting",
+    "firstCommitAt": "2026-10-11T16:16:36Z"
+  },
+  {
+    "mergedAt": "2026-10-11T17:10:26Z",
+    "number": 20,
+    "title": "Revert \"feat: add private-chat greeting\"",
+    "firstCommitAt": "2026-10-11T16:14:13Z"
+  },
+  {
+    "mergedAt": "2026-10-11T17:43:20Z",
+    "number": 19,
+    "title": "feat: add handover greeting",
+    "firstCommitAt": "2026-10-11T15:59:42Z"
+  },
+  {
+    "mergedAt": "2026-10-11T17:12:31Z",
+    "number": 18,
+    "title": "feat: add found-item greeting",
+    "firstCommitAt": "2026-10-11T15:45:19Z"
+  },
+  {
+    "mergedAt": "2026-10-11T16:04:48Z",
+    "number": 17,
+    "title": "feat: add private-chat greeting",
+    "firstCommitAt": "2026-10-11T15:41:30Z"
+  },
+  {
+    "mergedAt": "2026-10-11T15:18:44Z",
+    "number": 16,
+    "title": "chore: add lab6 greeting baseline",
+    "firstCommitAt": "2026-10-11T15:14:08Z"
+  }
+]
