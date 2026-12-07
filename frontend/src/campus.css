@@ -309,14 +309,42 @@ button:not(:disabled):hover {
   font-size: 0.88rem;
   color: #4c6556;
 }
-.posts .photo-grid:empty {
-  display: none;
+.post-copy {
+  overflow-wrap: anywhere;
+}
+.post-layout--with-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(72px, 20%, 112px);
+  align-items: start;
+  gap: clamp(10px, 2vw, 24px);
+}
+.post-detail .post-layout--with-photos {
+  grid-template-columns: minmax(0, 1fr) clamp(88px, 25%, 168px);
+}
+.post-photo-rail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.post-photo-rail .photo-item:first-child {
+  grid-column: 1 / -1;
+}
+.post-photo-rail .photo-item img {
+  display: block;
+  height: auto;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+}
+.post-photo-rail button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .workflow {
   max-width: 52rem;
 }
 .workflow > h1,
-.post-detail > h1 {
+.post-detail .post-copy > h1 {
   letter-spacing: -0.035em;
 }
 :where(a, button, input, select, textarea, summary):focus-visible {
