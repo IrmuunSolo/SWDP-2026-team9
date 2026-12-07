@@ -1,0 +1,17 @@
+groups:
+  - name: campusfind
+    rules:
+      - alert: CampusFindApiDown
+        expr: up{job="campusfind-api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: CampusFind API scrape хийгдэхгүй байна
+      - alert: CampusFindHighRequestRate
+        expr: sum(rate(http_requests_total[1m])) > 5
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: Минутад дунджаар секундэд 5-аас олон хүсэлт ирж байна

@@ -1,0 +1,94 @@
+{
+  "rule_files": [],
+  "evaluation_interval": "5s",
+  "tests": [
+    {
+      "name": "missing",
+      "interval": "5s",
+      "input_series": [],
+      "promql_expr_test": [
+        {
+          "expr": "((sum(rate(http_requests_total{job=\"campusfind-api\",status_code=~\"4..|5..\"}[1m])) or vector(0)) / sum(rate(http_requests_total{job=\"campusfind-api\"}[1m]))) and on() (sum(rate(http_requests_total{job=\"campusfind-api\"}[1m])) > 0) and on() (min(up{job=\"campusfind-api\"}) == 1)",
+          "eval_time": "1m",
+          "exp_samples": []
+        }
+      ]
+    },
+    {
+      "name": "zero",
+      "interval": "5s",
+      "input_series": [
+        { "series": "up{job=\"campusfind-api\"}", "values": "1+0x12" },
+        {
+          "series": "http_requests_total{job=\"campusfind-api\",status_code=\"200\"}",
+          "values": "0+0x12"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "expr": "((sum(rate(http_requests_total{job=\"campusfind-api\",status_code=~\"4..|5..\"}[1m])) or vector(0)) / sum(rate(http_requests_total{job=\"campusfind-api\"}[1m]))) and on() (sum(rate(http_requests_total{job=\"campusfind-api\"}[1m])) > 0) and on() (min(up{job=\"campusfind-api\"}) == 1)",
+          "eval_time": "1m",
+          "exp_samples": []
+        }
+      ]
+    },
+    {
+      "name": "healthy",
+      "interval": "5s",
+      "input_series": [
+        { "series": "up{job=\"campusfind-api\"}", "values": "1+0x12" },
+        {
+          "series": "http_requests_total{job=\"campusfind-api\",status_code=\"200\"}",
+          "values": "0+10x12"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "expr": "((sum(rate(http_requests_total{job=\"campusfind-api\",status_code=~\"4..|5..\"}[1m])) or vector(0)) / sum(rate(http_requests_total{job=\"campusfind-api\"}[1m]))) and on() (sum(rate(http_requests_total{job=\"campusfind-api\"}[1m])) > 0) and on() (min(up{job=\"campusfind-api\"}) == 1)",
+          "eval_time": "1m",
+          "exp_samples": [{ "labels": "{}", "value": 0 }]
+        }
+      ]
+    },
+    {
+      "name": "errors",
+      "interval": "5s",
+      "input_series": [
+        { "series": "up{job=\"campusfind-api\"}", "values": "1+0x12" },
+        {
+          "series": "http_requests_total{job=\"campusfind-api\",status_code=\"200\"}",
+          "values": "0+5x12"
+        },
+        {
+          "series": "http_requests_total{job=\"campusfind-api\",status_code=\"404\"}",
+          "values": "0+5x12"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "expr": "((sum(rate(http_requests_total{job=\"campusfind-api\",status_code=~\"4..|5..\"}[1m])) or vector(0)) / sum(rate(http_requests_total{job=\"campusfind-api\"}[1m]))) and on() (sum(rate(http_requests_total{job=\"campusfind-api\"}[1m])) > 0) and on() (min(up{job=\"campusfind-api\"}) == 1)",
+          "eval_time": "1m",
+          "exp_samples": [{ "labels": "{}", "value": 0.5 }]
+        }
+      ]
+    },
+    {
+      "name": "down",
+      "interval": "5s",
+      "input_series": [
+        { "series": "up{job=\"campusfind-api\"}", "values": "0+0x12" },
+        {
+          "series": "http_requests_total{job=\"campusfind-api\",status_code=\"200\"}",
+          "values": "0+10x12"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "expr": "((sum(rate(http_requests_total{job=\"campusfind-api\",status_code=~\"4..|5..\"}[1m])) or vector(0)) / sum(rate(http_requests_total{job=\"campusfind-api\"}[1m]))) and on() (sum(rate(http_requests_total{job=\"campusfind-api\"}[1m])) > 0) and on() (min(up{job=\"campusfind-api\"}) == 1)",
+          "eval_time": "1m",
+          "exp_samples": []
+        }
+      ]
+    }
+  ]
+}

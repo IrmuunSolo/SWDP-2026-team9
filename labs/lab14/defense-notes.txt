@@ -1,0 +1,94 @@
+Лаб 14 — Бие даан хамгаалах товч тайлбар
+
+60–90 секундийн тайлбар
+CampusFind-ийн NestJS backend-д prom-client ашиглан хүсэлтийн Counter,
+хугацааны Histogram болон default process metrics нэмсэн. Middleware нь
+response finish үед method, route pattern, status_code label-аар хэмжилт хийдэг.
+Ингэснээр бодит ID, query, token time series-д орохгүй. Prometheus яг /metrics
+замыг таван секунд тутам scrape хийдэг бөгөөд өөрийн scrape хүсэлт application
+статистикт тоологдохгүй. Grafana нь provisioned datasource-аар Prometheus-оос
+query хийж route request rate, p95, 4xx/5xx хувь, RSS гэсэн дөрвөн panel үзүүлнэ.
+
+1800 GET хүсэлтийг health, ready, зориудын байхгүй замд илгээхэд 1200 хариу 200,
+600 хариу 404, transport failure 0 гарсан. Дундаж хурд 18.67 хүсэлт/секунд.
+Нэг минутын rate 5-аас их төлөв 30 секунд үргэлжилснээр high-rate alert Pending,
+дараа нь Firing болсон. Ачаалал дууссанаас хойш Inactive болсон. Бодит UI зураг,
+load log, Prometheus query болон тестийн гаралтыг repository-д хадгалсан.
+Анх багийн гурван гишүүнд хуваарилсан ч энэ Lab 14-ийг би AI тусламжтай
+гүйцээсэн; бусад гишүүд Labs 15, 16-ыг хариуцна. Тэд review хийсэн гэж хэлэхгүй.
+
+Боломжит асуулт, хариулт
+
+1. Prometheus, Grafana хоёрын ялгаа юу вэ?
+Prometheus metric-ийг scrape хийж хадгалан query, alert evaluation ажиллуулна.
+Grafana тэр өгөгдлийг дүрслэнэ. Энэ ажилд alert Prometheus дээр байрласан.
+
+2. Counter яагаад шууд график биш rate болдог вэ?
+Counter нь процесс эхэлснээс хойших хуримтлагдсан тоо. rate(counter[1m]) нь
+сүүлийн минутын дундаж секунд тутмын өсөлт; restart дахь reset-ийг боловсруулна.
+
+3. Route label-д бодит URL яагаад оруулаагүй вэ?
+ID болон query бүр шинэ series үүсгэж cardinality өсгөнө, хувийн мэдээлэл
+задруулж болно. Бүртгэлтэй pattern эсвэл unmatched тогтмол утга хэрэглэдэг.
+
+4. p95 4.75ms гэдэг яг юу гэсэн үг вэ?
+Хугацааны тархалтын 95-р percentile-ийн bucket-д тулгуурласан ойролцоо үнэлгээ.
+Эхний finite bucket 5ms тул 4.75ms-ийг яг хэмжсэн latency мэт тайлбарлахгүй.
+Нарийвчлах бол илүү жижиг bucket эсвэл өөр workload шаардлагатай.
+
+5. 404 33.33% байхад dashboard яагаад 32.51% вэ?
+Generator-ийн 600/1800 нь яг гуравны нэг. Dashboard нэг минутын rate ашиглана;
+healthcheck-ийн нэмэлт 200, цонхны хил, шинэ series-ийн хугацаа нөлөөлнө.
+
+6. Idle байхад яагаад 0.2 хүсэлт/секунд байдаг вэ?
+Docker healthcheck таван секунд тутам readiness GET хийдэг. Энэ нь application
+хүсэлт тул тоологдоно. Prometheus-ийн /metrics scrape тусдаа хасагдана.
+
+7. Missing data-г 0% гэж үзэж болох уу?
+Үгүй. Traffic эерэг, scrape эрүүл үед л error series үүсээгүйг 0 гэж үзсэн.
+Denominator тэг, metric missing эсвэл up=0 үед утга гаргахгүй.
+
+8. Alert яагаад шууд Firing болдоггүй вэ?
+Нөхцөл эхлээд Pending болно. for: 30s хугацаанд тасралтгүй үнэн байвал Firing.
+Evaluation 5s тул UI дээр ажиглагдах мөч бага зэрэг хойшилж болно.
+
+9. Ачаалал дуусмагц alert яагаад унтардаггүй вэ?
+rate нь нэг минутын түүхтэй. Өмнөх хүсэлтүүд цонхноос гарч rate 5-аас
+доошлоход дараагийн evaluation дээр Inactive болно.
+
+10. ApiDown нь DB эрүүл гэсэн баталгаа мөн үү?
+Үгүй. up нь /metrics scrape амжилттай эсэх. DB-ийн readiness тусдаа;
+бизнес үйлдлийн хяналт, dependency alert цааш нэмэх боломжтой.
+
+11. И-мэйл alert ирэх үү?
+Одоогоор үгүй. Prometheus UI дээр firing батлагдсан; Alertmanager болон
+notification channel энэ лабораторийн хүрээнд тохируулаагүй.
+
+12. Яагаад volume хэрэглэсэн бэ?
+Container дахин үүсэхэд DB, Prometheus time series, Grafana төлөв хадгалагдана.
+Volume нь backup биш. Prometheus retention хоёр өдөр.
+
+13. Бүх шалгалт ногоон уу?
+Backend 41, Lab 7 15, integration 1 тест, ESLint болон PromQL тест давсан.
+Root check нь өмнөх untracked хувийн Markdown-ийн форматаас унасан;
+tracked кодын формат тусдаа давсан. CI болон багийн review хийгдээгүй.
+
+14. Аюулгүй байдлын үлдсэн зүйл юу вэ?
+Локал monitoring, authentication-гүй metrics; production-д дотоод сүлжээ,
+TLS/access control шаардлагатай. Dependency audit-д main дээр мөн байдаг
+5 High байна. Шинэ dependency finding нэмэгдээгүй ч эрсдэл арилсан биш.
+Grafana-ийн анхны нууц үгийг хувийн шинэ нууц үгээр солих ёстой.
+
+15. Чиний болон багийн гишүүдийн бодит хувь нэмэр юу вэ?
+Анх Нармандах backend, Амарболд infrastructure, Ирмүүн dashboard/load гэж
+хуваарилсан. Энэ удаагийн Lab 14-ийг Нармандахын session-д AI тусламжтай
+гүйцээсэн. Commit-ийг Нармандах гараар хийсэн. Бусдын review/approval-ийг
+зохиож тайлагнаагүй. Бусад гишүүд Labs 15, 16-ыг хариуцна.
+
+Демо дараалал
+1. http://localhost:9090/targets — api:3000/metrics UP харуулна.
+2. http://localhost:3001/d/campusfind-api/campusfind-api — дөрвөн panel тайлбарлана.
+3. node labs/lab14/load.mjs 1800 50 — traffic үүсгэж 404-ийн зориудын утгыг хэлнэ.
+4. http://localhost:9090/alerts — Pending, Firing ажиглана.
+5. Load дууссаны дараа Inactive сэргэлтийг ажиглана.
+6. Тестийн log, JSON provisioning, тайлангийн шаардлагын хүснэгтийг үзүүлнэ.

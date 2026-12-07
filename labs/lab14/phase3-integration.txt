@@ -1,0 +1,59 @@
+$ docker --context colima-lab14 exec campusfind-lab14-postgres-1 psql -U campusfind -d postgres -c CREATE DATABASE campusfind_test;
+CREATE DATABASE
+Exit code: 0
+$ docker --context colima-lab14 exec -e DATABASE_URL=postgresql://campusfind:<local-dev-password>@postgres:5432/campusfind_test?schema=public campusfind-lab14-api-1 npm run db:deploy
+
+> campusfind@0.1.0 db:deploy
+> npm run db:deploy -w @campusfind/database
+
+
+> @campusfind/database@0.1.0 db:deploy
+> node --env-file-if-exists=../.env ../node_modules/prisma/build/index.js migrate deploy
+
+../.env not found. Continuing without it.
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "campusfind_test", schema "public" at "postgres:5432"
+
+1 migration found in prisma/migrations
+
+Applying migration `20261020000000_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261020000000_init/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+Exit code: 0
+$ docker --context colima-lab14 exec -e TEST_DATABASE_URL=postgresql://campusfind:<local-dev-password>@postgres:5432/campusfind_test?schema=public campusfind-lab14-api-1 npm run test:integration
+
+> campusfind@0.1.0 test:integration
+> npm run build -w @campusfind/contracts && npm run build -w @campusfind/database && npm run test:integration -w @campusfind/api
+
+
+> @campusfind/contracts@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusfind/database@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusfind/api@0.1.0 test:integration
+> npm run build && node --test dist/test/integration/*.test.js
+
+
+> @campusfind/api@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ PostgreSQL: register → verify → login → posts → logout, lockout and blocked session (263.737971ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 378.450879
+Exit code: 0

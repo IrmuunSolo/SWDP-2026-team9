@@ -1,0 +1,306 @@
+2026-12-07T16:24:36.914863+00:00
+
+$ npm run check
+
+> campusfind@0.1.0 check
+> npm run build && npm run format:check && npm run contract:check && npm run check:plan && npm run check:layout
+
+
+> campusfind@0.1.0 build
+> npm run build -w @campusfind/contracts && npm run build -w @campusfind/database && npm run build -w @campusfind/api && npm run build -w @campusfind/web
+
+
+> @campusfind/contracts@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusfind/database@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusfind/api@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusfind/web@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 71 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                               0.40 kB │ gzip:  0.27 kB
+dist/assets/campus-still-life-C3g2GHk8.jpg  171.64 kB
+dist/assets/index-LY21YQGy.css               15.28 kB │ gzip:  4.20 kB
+dist/assets/index-D7YrmiRE.js               340.82 kB │ gzip: 96.62 kB
+✓ built in 402ms
+
+> campusfind@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] Claude outputs/TEAM9_LABS_1-13_TAILBAR.md
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+Exit code: 1
+
+$ npm test
+
+> campusfind@0.1.0 test
+> npm run build -w @campusfind/contracts && npm run build -w @campusfind/database && npm test -w @campusfind/api && npm --prefix labs/lab07 test
+
+
+> @campusfind/contracts@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusfind/database@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusfind/api@0.1.0 test
+> npm run build && node --test dist/test/unit/*.test.js
+
+
+> @campusfind/api@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ 1. Зөв нууц үг: session үүсгэж, тоолуурыг тэглэж, нийтийн мэдээлэл буцаана (48.12275ms)
+✔ 2. Буруу нууц үг (1 дэх): 401 INVALID_CREDENTIALS, тоолуур 1-ээр нэмэгдэнэ (23.904375ms)
+✔ 3. Хил: 5 дахь буруу оролдлого 429 LOGIN_LOCKED, 10 минут түгжинэ (23.04475ms)
+✔ 4. Хил: бүртгэлгүй и-мэйл буруу нууц үгтэй ижил 401 өгч, account байгаа эсэхийг задлахгүй (44.5485ms)
+✔ 5. Mock: түгжигдсэн хэрэглэгч зөв нууц үгтэй ч 429; DB-д бичихгүй, session үүсгэхгүй (0.181208ms)
+✔ 6. Хил: түгжээ дууссаны дараах буруу оролдлого тоолуурыг 1-ээс эхлүүлнэ (21.549708ms)
+✔ 7. Mock: и-мэйлийг normalize хийж хайна; баталгаажаагүй бүртгэл 403 (22.256125ms)
+✖ HTTP foundation: routes, CSRF, privacy, auth, explicit planned errors (23.804ms)
+✔ 1. Бодлого: 5 буруу оролдлого, 10 минутын түгжээ (US-02) (0.648792ms)
+✔ 2. Хэвийн: 1–4 дэх буруу оролдлого түгжихгүй, үлдсэн оролдлогыг буцаана (0.509708ms)
+✔ 3. Хил: 5 дахь (болон түүнээс хойших) буруу оролдлого яг 10 минут түгжинэ (0.144958ms)
+✔ 4. Хил: яг lockedUntil агшинд түгжээ дууссан, 1 ms өмнө түгжигдсэн хэвээр (0.110125ms)
+✔ 5. Хил: түгжээгүй хэрэглэгч түгжигдээгүй, түгжээ дуусаагүй ч биш (0.123459ms)
+✔ 6. Review №1 fail closed: зөвхөн boolean true нэвтрүүлнэ, boolean биш утга алдаа шиднэ (0.283917ms)
+✔ 7. Review №2 хил: production-ий loginSchema нууц үгийг 128 тэмдэгтээр хязгаарлана (0.844333ms)
+✔ 8. Review №3 оролт: тоолуур эерэг бүхэл тоо биш бол TypeError (0.067792ms)
+✖ HTTP metrics count completed responses with normalized routes and exclude scrapes (73.08125ms)
+✔ passwords are salted, verify correctly and never stored in plain text (98.981125ms)
+✔ opaque tokens have 256 bits and database fingerprint differs (0.455708ms)
+✔ only exact university domains are allowed (0.064375ms)
+✔ public projection masks student identity (0.092417ms)
+✔ only actual chat participants may read messages (0.066ms)
+✔ one person confirming twice does not close handover (0.329625ms)
+✔ two distinct confirmations complete handover (0.043833ms)
+✔ outsider cannot confirm; finder cannot be owner (0.087875ms)
+✔ LOST accepts only its public fields (0.9955ms)
+✔ GUARD requires a building; MEET rejects a guard building (0.312792ms)
+✔ input cannot promote role or set verification (0.190291ms)
+✔ list is bounded and dates are ordered (0.253209ms)
+✔ API ids and method/path pairs are unique (0.052333ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 28
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 353.3545
+
+✖ failing tests:
+
+test at dist/test/unit/http.test.js:25:22
+✖ HTTP foundation: routes, CSRF, privacy, auth, explicit planned errors (23.804ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2368:21)
+      at listenInCluster (node:net:2499:12)
+      at node:net:2728:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at dist/test/unit/metrics.test.js:48:22
+✖ HTTP metrics count completed responses with normalized routes and exclude scrapes (73.08125ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2368:21)
+      at listenInCluster (node:net:2499:12)
+      at node:net:2728:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /Users/narmandah/Uni/process/SWDP-2026-team9/backend
+npm error workspace @campusfind/api@0.1.0
+npm error location /Users/narmandah/Uni/process/SWDP-2026-team9/backend
+npm error command failed
+npm error command sh -c npm run build && node --test dist/test/unit/*.test.js
+Exit code: 1
+
+$ npm run lint
+
+> campusfind@0.1.0 lint
+> eslint . --max-warnings=0
+
+Exit code: 0
+
+$ git diff --check
+Exit code: 0
+
+$ npm test (socket permission enabled)
+
+> campusfind@0.1.0 test
+> npm run build -w @campusfind/contracts && npm run build -w @campusfind/database && npm test -w @campusfind/api && npm --prefix labs/lab07 test
+
+
+> @campusfind/contracts@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusfind/database@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusfind/api@0.1.0 test
+> npm run build && node --test dist/test/unit/*.test.js
+
+
+> @campusfind/api@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ 1. Зөв нууц үг: session үүсгэж, тоолуурыг тэглэж, нийтийн мэдээлэл буцаана (48.513125ms)
+✔ 2. Буруу нууц үг (1 дэх): 401 INVALID_CREDENTIALS, тоолуур 1-ээр нэмэгдэнэ (23.129583ms)
+✔ 3. Хил: 5 дахь буруу оролдлого 429 LOGIN_LOCKED, 10 минут түгжинэ (23.61375ms)
+✔ 4. Хил: бүртгэлгүй и-мэйл буруу нууц үгтэй ижил 401 өгч, account байгаа эсэхийг задлахгүй (47.730792ms)
+✔ 5. Mock: түгжигдсэн хэрэглэгч зөв нууц үгтэй ч 429; DB-д бичихгүй, session үүсгэхгүй (0.190083ms)
+✔ 6. Хил: түгжээ дууссаны дараах буруу оролдлого тоолуурыг 1-ээс эхлүүлнэ (22.4615ms)
+✔ 7. Mock: и-мэйлийг normalize хийж хайна; баталгаажаагүй бүртгэл 403 (21.998167ms)
+▶ HTTP foundation: routes, CSRF, privacy, auth, explicit planned errors
+  ✔ liveness works without database or authentication (17.345209ms)
+  ✔ register route validates rather than falling into reservation (7.800875ms)
+  ✔ mutation rejects missing CSRF header (0.847958ms)
+  ✔ foreign origin is rejected even with header (0.653334ms)
+  ✔ posts need authentication (0.694625ms)
+  ✔ me never leaks full code, email or hash (0.911ms)
+  ✔ planned feature returns 501 instead of fake success (1.326542ms)
+  ✔ data-layer search seam becomes HTTP 501 without querying DB (1.025917ms)
+  ✔ data-layer filter seam becomes HTTP 501 without leaking internal errors (0.774208ms)
+  ✔ nonadmin cannot enter admin reservation (0.980167ms)
+  ✔ unknown authenticated route returns uniform 404 (0.710792ms)
+✔ HTTP foundation: routes, CSRF, privacy, auth, explicit planned errors (58.866667ms)
+✔ 1. Бодлого: 5 буруу оролдлого, 10 минутын түгжээ (US-02) (0.405167ms)
+✔ 2. Хэвийн: 1–4 дэх буруу оролдлого түгжихгүй, үлдсэн оролдлогыг буцаана (0.3725ms)
+✔ 3. Хил: 5 дахь (болон түүнээс хойших) буруу оролдлого яг 10 минут түгжинэ (0.07325ms)
+✔ 4. Хил: яг lockedUntil агшинд түгжээ дууссан, 1 ms өмнө түгжигдсэн хэвээр (0.049834ms)
+✔ 5. Хил: түгжээгүй хэрэглэгч түгжигдээгүй, түгжээ дуусаагүй ч биш (0.039333ms)
+✔ 6. Review №1 fail closed: зөвхөн boolean true нэвтрүүлнэ, boolean биш утга алдаа шиднэ (0.449ms)
+✔ 7. Review №2 хил: production-ий loginSchema нууц үгийг 128 тэмдэгтээр хязгаарлана (1.54825ms)
+✔ 8. Review №3 оролт: тоолуур эерэг бүхэл тоо биш бол TypeError (0.147959ms)
+✔ HTTP metrics count completed responses with normalized routes and exclude scrapes (84.465833ms)
+✔ passwords are salted, verify correctly and never stored in plain text (96.481916ms)
+✔ opaque tokens have 256 bits and database fingerprint differs (0.459292ms)
+✔ only exact university domains are allowed (0.088166ms)
+✔ public projection masks student identity (0.083625ms)
+✔ only actual chat participants may read messages (0.092083ms)
+✔ one person confirming twice does not close handover (0.353458ms)
+✔ two distinct confirmations complete handover (0.048125ms)
+✔ outsider cannot confirm; finder cannot be owner (0.100459ms)
+✔ LOST accepts only its public fields (0.957583ms)
+✔ GUARD requires a building; MEET rejects a guard building (0.295792ms)
+✔ input cannot promote role or set verification (0.255541ms)
+✔ list is bounded and dates are ordered (0.349166ms)
+✔ API ids and method/path pairs are unique (0.047958ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 332.0585
+
+> campusfind-lab07@1.0.0 test
+> node --test
+
+✔ New found post is active (0.481417ms)
+✔ Blank title is rejected (0.465792ms)
+✔ Search finds title (0.30725ms)
+✔ Search finds description (0.045958ms)
+✔ Search ignores case and surrounding spaces (0.047208ms)
+✔ Closed posts are excluded from search (0.069958ms)
+✔ Only finder can assign owner (0.052541ms)
+✔ Finder cannot become owner of the same post (0.056208ms)
+✔ Assigned owner cannot be replaced (0.053833ms)
+✔ Confirmation requires assigned owner (0.088333ms)
+✔ Unrelated user cannot confirm handover (0.066166ms)
+✔ One confirmation keeps post active (0.031583ms)
+✔ Two confirmations close post (0.031917ms)
+✔ Owner may confirm before finder (0.025042ms)
+✔ Repeated finder confirmation does not close post (0.025416ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.272333
+Exit code: 0
+
+$ npm run contract:check (socket permission enabled)
+
+> campusfind@0.1.0 contract:check
+> node scripts/generate-contract.mjs --check
+
+34 API гэрээ шалгалаа
+Exit code: 0
+
+$ npm run check:plan (socket permission enabled)
+
+> campusfind@0.1.0 check:plan
+> node scripts/check-plan.mjs
+
+Active plan: weeks 8–15; 15 stories / 70 SP; layer owners match; no dependency cycles or duplicate routes.
+Exit code: 0
+
+$ npm run check:layout (socket permission enabled)
+
+> campusfind@0.1.0 check:layout
+> node scripts/check-layout.mjs
+
+Layer boundaries: frontend → contracts; backend → database/contracts; database → contracts; no cross-layer relative imports.
+Exit code: 0
+
+$ docker --context colima-lab14 exec campusfind-lab14-prometheus-1 promtool test rules /tmp/lab14-promql-tests.json
+  SUCCESS
+
+Exit code: 0
+
+$ npx --no-install prettier --check devops/grafana/dashboards/campusfind-api.json
+Checking formatting...
+All matched files use Prettier code style!
+Exit code: 0
+
+$ npx --no-install prettier --check --ignore-path /dev/null labs/lab14/load.mjs
+Checking formatting...
+All matched files use Prettier code style!
+Exit code: 0
+
+PromQL cases: missing series, zero traffic, healthy traffic without errors, 50% errors, scrape down.
+
+$ git ls-files -z | xargs -0 npx --no-install prettier --check --ignore-unknown
+Checking formatting...
+All matched files use Prettier code style!
+
+Load validation: API_URL=http://localhost:13000, args=['0']; exit=1; expected=1
+
+Load validation: API_URL=http://localhost:13000, args=['1', '0']; exit=1; expected=1
+
+Load validation: API_URL=http://example.com:13000, args=['1']; exit=1; expected=1
+
+Load validation: API_URL=http://localhost:3000, args=['1']; exit=1; expected=1
+
+Load validation: API_URL=http://localhost:13000/?token=example, args=['1']; exit=1; expected=1

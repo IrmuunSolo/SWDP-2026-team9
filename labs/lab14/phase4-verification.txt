@@ -1,0 +1,284 @@
+2026-12-07T16:31:40.340047+00:00
+
+$ docker --context colima-lab14 compose -p campusfind-lab14 -f devops/compose.lab09.yaml -f devops/compose.lab14.yaml ps
+NAME                            IMAGE                    COMMAND                  SERVICE      CREATED          STATUS                   PORTS
+campusfind-lab14-api-1          campusfind:lab09         "docker-entrypoint.s…"   api          51 minutes ago   Up 7 minutes (healthy)   5173/tcp, 127.0.0.1:13000->3000/tcp
+campusfind-lab14-grafana-1      grafana/grafana:12.1.0   "/run.sh"                grafana      51 minutes ago   Up 7 minutes             127.0.0.1:3001->3000/tcp
+campusfind-lab14-mailpit-1      axllent/mailpit:v1.27    "/mailpit"               mailpit      52 minutes ago   Up 7 minutes (healthy)   1025/tcp, 1110/tcp, 127.0.0.1:18025->8025/tcp
+campusfind-lab14-postgres-1     postgres:17-alpine       "docker-entrypoint.s…"   postgres     52 minutes ago   Up 7 minutes (healthy)   5432/tcp
+campusfind-lab14-prometheus-1   prom/prometheus:v3.5.0   "/bin/prometheus --c…"   prometheus   51 minutes ago   Up 7 minutes             127.0.0.1:9090->9090/tcp
+campusfind-lab14-web-1          campusfind:lab09         "docker-entrypoint.s…"   web          51 minutes ago   Up 7 minutes             3000/tcp, 127.0.0.1:15173->5173/tcp
+Exit code: 0
+
+$ docker --context colima-lab14 compose -p campusfind-lab14 -f devops/compose.lab09.yaml -f devops/compose.lab14.yaml config --quiet
+Exit code: 0
+
+$ docker --context colima-lab14 exec campusfind-lab14-prometheus-1 promtool check config /etc/prometheus/prometheus.yml
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/alert.rules.yml
+  SUCCESS: 2 rules found
+
+Exit code: 0
+
+$ docker --context colima-lab14 exec campusfind-lab14-prometheus-1 promtool check rules /etc/prometheus/alert.rules.yml
+Checking /etc/prometheus/alert.rules.yml
+  SUCCESS: 2 rules found
+
+Exit code: 0
+
+$ docker --context colima-lab14 exec campusfind-lab14-api-1 npm run db:deploy
+
+> campusfind@0.1.0 db:deploy
+> npm run db:deploy -w @campusfind/database
+
+
+> @campusfind/database@0.1.0 db:deploy
+> node --env-file-if-exists=../.env ../node_modules/prisma/build/index.js migrate deploy
+
+../.env not found. Continuing without it.
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "campusfind", schema "public" at "postgres:5432"
+
+1 migration found in prisma/migrations
+
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 6.19.3 -> 8.0.0-rc.40                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+No pending migrations to apply.
+Exit code: 0
+
+$ npm audit --omit=dev --json
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@prisma/config": {
+      "name": "@prisma/config",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "effect"
+      ],
+      "effects": [
+        "prisma"
+      ],
+      "range": ">=6.13.0-dev.1",
+      "nodes": [
+        "node_modules/@prisma/config"
+      ],
+      "fixAvailable": {
+        "name": "prisma",
+        "version": "6.12.0",
+        "isSemVerMajor": true
+      }
+    },
+    "body-parser": {
+      "name": "body-parser",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1243074,
+          "name": "body-parser",
+          "dependency": "body-parser",
+          "title": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+          "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+          "severity": "high",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=2.0.0 <2.4.0"
+        }
+      ],
+      "effects": [],
+      "range": "2.0.0 - 2.3.0",
+      "nodes": [
+        "node_modules/body-parser"
+      ],
+      "fixAvailable": true
+    },
+    "effect": {
+      "name": "effect",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1248071,
+          "name": "effect",
+          "dependency": "effect",
+          "title": "Effect: ReDoS in Schema.TemplateLiteral compiled regex",
+          "url": "https://github.com/advisories/GHSA-7589-6fvf-x4pw",
+          "severity": "high",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=3.22.0"
+        }
+      ],
+      "effects": [
+        "@prisma/config"
+      ],
+      "range": "<=3.22.0",
+      "nodes": [
+        "node_modules/effect"
+      ],
+      "fixAvailable": {
+        "name": "prisma",
+        "version": "6.12.0",
+        "isSemVerMajor": true
+      }
+    },
+    "prisma": {
+      "name": "prisma",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@prisma/config"
+      ],
+      "effects": [],
+      "range": ">=6.13.0-dev.1",
+      "nodes": [
+        "node_modules/prisma"
+      ],
+      "fixAvailable": {
+        "name": "prisma",
+        "version": "6.12.0",
+        "isSemVerMajor": true
+      }
+    },
+    "zod": {
+      "name": "zod",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1243066,
+          "name": "zod",
+          "dependency": "zod",
+          "title": "Zod can exhaust memory while validating oversized constrained collections",
+          "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+          "severity": "high",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<4.6.6"
+        }
+      ],
+      "effects": [],
+      "range": "<4.6.6",
+      "nodes": [
+        "node_modules/zod"
+      ],
+      "fixAvailable": {
+        "name": "zod",
+        "version": "4.6.7",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 5,
+      "critical": 0,
+      "total": 5
+    },
+    "dependencies": {
+      "prod": 158,
+      "dev": 221,
+      "optional": 53,
+      "peer": 3,
+      "peerOptional": 0,
+      "total": 381
+    }
+  }
+}
+Exit code: 1
+
+$ npm run check
+
+> campusfind@0.1.0 check
+> npm run build && npm run format:check && npm run contract:check && npm run check:plan && npm run check:layout
+
+
+> campusfind@0.1.0 build
+> npm run build -w @campusfind/contracts && npm run build -w @campusfind/database && npm run build -w @campusfind/api && npm run build -w @campusfind/web
+
+
+> @campusfind/contracts@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusfind/database@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusfind/api@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusfind/web@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 71 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                               0.40 kB │ gzip:  0.27 kB
+dist/assets/campus-still-life-C3g2GHk8.jpg  171.64 kB
+dist/assets/index-LY21YQGy.css               15.28 kB │ gzip:  4.20 kB
+dist/assets/index-D7YrmiRE.js               340.82 kB │ gzip: 96.62 kB
+✓ built in 393ms
+
+> campusfind@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] Claude outputs/TEAM9_LABS_1-13_TAILBAR.md
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+Exit code: 1
+
+$ npx --no-install prettier --check --ignore-path /dev/null labs/docx/Lab14_report_team9.md
+Checking formatting...
+All matched files use Prettier code style!
+Exit code: 0
+
+$ git diff --check
+Exit code: 0
+
+Report validation: 29 local links exist; 4 PromQL expressions exactly match dashboard JSON.
+Audit comparison: current branch and origin/main 6146ce9 have identical affected dependency names, severity and via advisory data (5 High, 0 Critical).
+SHA256 narmandakh-metrics.txt 5805874ac76a5e80b046b96858d13c0252877d75a9c8c9e4f0da1d93b3bb2081
+SHA256 01-prometheus-targets.png 40208d4e006cf2dc526f111f8f9a3e0f5acfd01851f442ff4464f0fc61c8dddd
+SHA256 02-prometheus-alerts.png d35c39dcd348e3cc13d6e2c3f8c856b81d59aa4dc6b1c3fed4a65211add1fd87
+SHA256 03-dashboard-idle.png dd723af6acec6e2a146610cfd69df324f90611c2d1f6118794463dafb69dfed9
+SHA256 03-dashboard-idle-resumed.png f7d04159466bcda799603ca9c2e3d5740e22d6ee16c82084299894dd047af0ea
+SHA256 04-dashboard-load.png 898d9cd11b67abfb74d7c7c0d5622140fef7a7601a15cdad45a7ff7b6afbe18e
+SHA256 05-alert-firing.png 971eab3141974ed1d0ed140542fa60830abb1ad052e73741af7d4c00ee0c6981
+
+Final new-file whitespace audit: all 5 phase4 files checked using git diff --no-index --check /dev/null <path>; no whitespace diagnostics.
