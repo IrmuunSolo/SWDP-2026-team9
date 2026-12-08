@@ -12,21 +12,6 @@
 body {
   background: radial-gradient(ellipse at 5% 0%, #e1f1e3 0, transparent 48rem), #f5f8f3;
 }
-.demo-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 4px 14px;
-  padding: 7px 16px;
-  background: var(--sun);
-  color: var(--forest);
-  font-size: 0.9rem;
-}
-.demo-banner a {
-  color: inherit;
-  text-decoration: underline;
-}
 main {
   max-width: 1220px;
   margin: clamp(20px, 3vw, 42px) auto;
