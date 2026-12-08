@@ -261,6 +261,8 @@ export function createDemoApi(state: DemoState) {
           meta: { page: filters.page, pageSize: filters.pageSize, total: items.length },
         };
       }
+      case 'listMyPosts':
+        return state.posts.filter((post) => post.author.id === user.id).map(viewPost);
       case 'createPost': {
         const input = parse(createPostSchema, body);
         checkDate(input.occurredOn);

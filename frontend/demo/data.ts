@@ -204,6 +204,17 @@ export function seedDemo(): DemoState {
       guardLocation: guard ? location : null,
     };
   });
+  posts.push({
+    ...posts[0],
+    id: randomUUID(),
+    title: 'Оюутны үнэмлэх',
+    description: 'Нэмэлт мэдээлэл хэрэггүй болсон тул зарыг жагсаалтаас хассан.',
+    category: 'DOCUMENTS',
+    occurredOn: ago(20).slice(0, 10),
+    createdAt: ago(20),
+    status: 'CLOSED',
+    closedReason: 'AUTHOR_ARCHIVED',
+  });
   const photos = posts.flatMap((post) => {
     const filename = seedPhotoFiles[post.title];
     if (!filename) return [];

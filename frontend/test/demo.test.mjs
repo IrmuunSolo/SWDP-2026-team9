@@ -61,6 +61,14 @@ function browser() {
 
   return {
     call,
+    async myPosts(status = 200) {
+      const res = await fetch(base + '/api/v1/demo/my-posts', {
+        headers: headers(),
+        signal: AbortSignal.timeout(8000),
+      });
+      assert.equal(res.status, status);
+      return (await res.json()).data;
+    },
     async inbox() {
       const res = await fetch(base + '/__demo/inbox', {
         headers: headers(),
@@ -88,6 +96,7 @@ test(
     const finder = browser();
     const admin = browser();
     const newcomer = browser();
+    await newcomer.myPosts(401);
     const claimantId = (await signIn(claimant, 'demo02')).user.id;
     const finderId = (await signIn(finder, 'demo01')).user.id;
     assert.equal((await signIn(admin, 'admin')).user.role, 'ADMIN');
@@ -106,6 +115,11 @@ test(
     assert.equal(bottlePhoto.size, bottle.photos[0].bytes);
     assert.equal(found.author.id, finderId);
     assert.equal(found.type, 'FOUND');
+    const ownPosts = await finder.myPosts();
+    assert.equal(ownPosts.length, 3);
+    assert.ok(ownPosts.every(({ author }) => author.id === finderId));
+    assert.ok(ownPosts.some(({ closedReason }) => closedReason === 'AUTHOR_ARCHIVED'));
+    assert.ok(!(await claimant.myPosts()).some(({ id }) => id === found.id));
 
     const query = {
       type: 'FOUND',
@@ -254,6 +268,10 @@ test(
       true,
     );
     assert.equal((await finder.call('getPost', { params: target })).status, 'CLOSED');
+    assert.equal(
+      (await finder.myPosts()).find(({ id }) => id === found.id).closedReason,
+      'HANDOVER_COMPLETED',
+    );
 
     const otherPost = seed.items[2];
     const report = await newcomer.call('reportPost', {

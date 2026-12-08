@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { idSchema, type PublicUser } from '@campusfind/contracts';
-import { api, ApiError, announceSessionChange, sessionPageId } from './api/client';
+import { api, ApiError, announceSessionChange, demoMode, sessionPageId } from './api/client';
 import { AuthPage, VerifyPage } from './features/auth/AuthPage';
 import { authError, ErrorNotice } from './features/auth/Feedback';
 import { PostsPage } from './features/posts/PostsPage';
+import { MyPostsPage } from './features/posts/MyPostsPage';
 import { PostDetailPage } from './features/posts/PostDetailPage';
 import { LostPostPage } from './features/posts/lost/LostPostPage';
 import { FoundPostPage } from './features/posts/found/FoundPostPage';
@@ -33,6 +34,7 @@ export function App() {
           '/chats': 'Миний чатууд',
           '/notifications': 'Мэдэгдэл',
           '/admin/reports': 'Зөрчлийн мэдээлэл',
+          ...(demoMode ? { '/my-posts': 'Миний зарууд' } : {}),
         } as Record<string, string>
       )[path];
   const authPath = path === '/login' || path === '/register';
@@ -154,6 +156,7 @@ export function App() {
     page = <ChatWorkspace key={user.id} user={user} initialChatId={chatId} />;
   else if (path === '/notifications') page = <NotificationsPage key={user.id} />;
   else if (path === '/admin/reports') page = <ModerationPage user={user} />;
+  else if (demoMode && path === '/my-posts') page = <MyPostsPage key={user.id} />;
   else if (path === '/posts/new/lost') page = <LostPostPage />;
   else if (path === '/posts/new/found') page = <FoundPostPage />;
   else if (/^\/posts\/[^/]+$/.test(path))
@@ -199,6 +202,11 @@ export function App() {
               <a href="/posts" aria-current={path.startsWith('/posts') ? 'page' : undefined}>
                 <Icon name="posts" /> Зарууд
               </a>
+              {demoMode && (
+                <a href="/my-posts" aria-current={path === '/my-posts' ? 'page' : undefined}>
+                  <Icon name="folder" /> Миний зарууд
+                </a>
+              )}
               <a href="/chats" aria-current={path.startsWith('/chats') ? 'page' : undefined}>
                 <Icon name="chat" /> Чат
               </a>

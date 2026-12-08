@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import {
-  CATEGORY_LABELS,
-  LOCATION_LABELS,
   commentSchema,
   chatSchema,
   photoSchema,
@@ -11,7 +9,8 @@ import {
 } from '@campusfind/contracts';
 import { ActionForm, FeedFooter, useAction, useFeed } from '../workflow';
 import { api } from '../../api/client';
-import { photoSelectionError, localToday } from './shared/postUi';
+import { PostEditForm } from './shared/PostEditForm';
+import { photoSelectionError } from './shared/postUi';
 
 function Comments({ post }: { post: PostView }) {
   const feed = useFeed<z.infer<typeof commentSchema>>('listComments', { postId: post.id });
@@ -55,56 +54,7 @@ function EditPost({ post, update }: { post: PostView; update: (post: PostView) =
     <section>
       <details>
         <summary>Зарын мэдээлэл засах</summary>
-        <ActionForm
-          id="updatePost"
-          params={{ postId: post.id }}
-          label="Өөрчлөлт хадгалах"
-          onDone={update}
-        >
-          <label>
-            Гарчиг
-            <input name="title" defaultValue={post.title} required maxLength={120} />
-          </label>
-          <label>
-            Тайлбар
-            <textarea
-              name="description"
-              defaultValue={post.description}
-              required
-              maxLength={3000}
-            />
-          </label>
-          <label>
-            Ангилал
-            <select name="category" defaultValue={post.category}>
-              {Object.entries(CATEGORY_LABELS).map(([k, v]) => (
-                <option key={k} value={k}>
-                  {v}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Байршил
-            <select name="location" defaultValue={post.location}>
-              {Object.entries(LOCATION_LABELS).map(([k, v]) => (
-                <option key={k} value={k}>
-                  {v}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Огноо
-            <input
-              name="occurredOn"
-              type="date"
-              defaultValue={post.occurredOn}
-              required
-              max={localToday()}
-            />
-          </label>
-        </ActionForm>
+        <PostEditForm post={post} onDone={update} />
       </details>
       {closing ? (
         <ActionForm

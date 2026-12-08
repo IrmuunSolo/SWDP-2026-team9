@@ -32,7 +32,7 @@ export function useResource<T>(id: string, params: Record<string, string> = {}) 
       });
     return () => controller.abort();
   }, [id, key, version]);
-  return { data, error, reload: () => setVersion((n) => n + 1) };
+  return { data, setData, error, reload: () => setVersion((n) => n + 1) };
 }
 export function Notice({ error, reload }: { error: string; reload: () => void }) {
   return error ? (

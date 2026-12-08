@@ -2,13 +2,14 @@ import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { idSchema, routes } from '@campusfind/contracts';
 import type { Plugin } from 'vite';
+import { demoMyPostsRoute } from '../src/api/demoRoutes';
 import { createDemoApi, DemoError, parse } from './api';
 import { seedDemo, type Photo } from './data';
 
 const prefix = '/api/v1';
 const inboxPath = '/__demo/inbox';
 const maxBodyBytes = 5 * 1024 * 1024 + 16 * 1024;
-const endpoints = routes.map((route) => {
+const endpoints = [...routes, demoMyPostsRoute].map((route) => {
   const names = Array.from(route.path.matchAll(/\{(\w+)\}/g), (match) => match[1]);
   const pattern = new RegExp('^' + prefix + route.path.replace(/\{\w+\}/g, '([^/]+)') + '$');
   return { route, names, pattern };
