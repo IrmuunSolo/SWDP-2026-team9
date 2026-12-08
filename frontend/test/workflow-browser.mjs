@@ -164,8 +164,10 @@ export async function workflows(page, base, output, author, basePost, png) {
     throw new Error('Unexpected fixture request ' + p);
   });
   const see = (text) => page.getByText(text, { exact: false }).first().waitFor();
+  const transcript = page.getByRole('log', { name: 'Мессежүүд' });
   const click = (name) => page.getByRole('button', { name, exact: true }).click();
   const go = (path) => page.goto(base + path);
+  const openHandover = () => click('Эзэмшил ба хүлээлцэх');
   await go('/posts/' + post.id);
   await page.locator('.photo-item img').waitFor();
   await page.reload();
@@ -178,10 +180,10 @@ export async function workflows(page, base, output, author, basePost, png) {
   await page.getByLabel('Шалтгаан', { exact: true }).fill('Буруу мэдээлэл');
   await click('Мэдээлэл илгээх');
   await click('Нийтлэгчтэй чатлах');
-  await see('Хувийн чат');
+  await page.getByRole('region', { name: 'Хувийн чат' }).waitFor();
   await page.getByLabel('Мессеж', { exact: true }).fill('Миний түлхүүр');
   await page.getByRole('button', { name: 'Мессеж илгээх' }).dblclick();
-  await see('Миний түлхүүр');
+  await transcript.getByText('Миний түлхүүр', { exact: true }).waitFor();
   assert.equal(messages.length, 1);
   messages.push({
     id: randomUUID(),
@@ -190,16 +192,26 @@ export async function workflows(page, base, output, author, basePost, png) {
     createdAt: post.createdAt,
     body: 'Шинэ хариу',
   });
-  await see('Шинэ хариу');
+  await transcript.getByText('Шинэ хариу', { exact: true }).waitFor();
   await click('Оролцогчдын код харах');
   await see(owner.displayName + ' · T123456789');
   await click('Оюутны код нуух');
+  await openHandover();
+  const answer = page.getByLabel('Таны хариу');
+  await answer.fill('туршилтын хариу');
+  assert.equal(await answer.getAttribute('type'), 'password');
+  await click('Хариуг харуулах');
+  assert.equal(await answer.getAttribute('type'), 'text');
+  assert.equal(await answer.inputValue(), 'туршилтын хариу');
+  await click('Хариуг нуух');
+  assert.equal(await answer.getAttribute('type'), 'password');
+  assert.equal(await answer.inputValue(), 'туршилтын хариу');
   for (const state of [
     'Хариу буруу байна.',
     'Оролдлогын хязгаарт хүрлээ. Хэсэг хугацааны дараа дахин оролдоно уу.',
     'Эзэмшил баталгаажсан.',
   ]) {
-    await page.getByLabel('Таны хариу').fill('туршилтын хариу');
+    await answer.fill('туршилтын хариу');
     await click('Хариугаа шалгуулах');
     await see(state);
   }
@@ -207,14 +219,17 @@ export async function workflows(page, base, output, author, basePost, png) {
   assert.equal(await page.evaluate(() => globalThis.localStorage.length), 0);
   actor = author;
   await page.reload();
+  await openHandover();
   await click('Энэ хүнийг эзэмшигчээр сонгох');
   await click('Хүлээлцсэнээ батлах');
   await see('Олсон хүн · Баталсан');
   await page.reload();
+  await openHandover();
   await see('Олсон хүн · Баталсан');
   assert.equal(await page.getByRole('button', { name: 'Хүлээлцсэнээ батлах' }).count(), 0);
   actor = owner;
   await page.reload();
+  await openHandover();
   await click('Хүлээлцсэнээ батлах');
   await see('Хоёр тал хүлээлцэж дууссан.');
   await page.screenshot({ path: join(output, 'handover-mobile.png') });
@@ -300,7 +315,7 @@ export async function workflows(page, base, output, author, basePost, png) {
   await page.waitForTimeout(5100);
   assert.equal(liveReads, 1);
   await go('/chats/' + otherChat.id);
-  await see('Мессеж алга.');
+  await transcript.getByText('Мессеж алга.', { exact: true }).waitFor();
   release();
   assert.equal(await page.getByText('Хуучин чат', { exact: true }).count(), 0);
   actor = { ...owner, id: randomUUID(), role: 'ADMIN' };

@@ -1,4 +1,7 @@
 import { routes } from '@campusfind/contracts';
+import { demoMyPostsRoute } from './demoRoutes';
+
+export const demoMode = import.meta.env.DEV && import.meta.env.MODE === 'demo';
 export class ApiError extends Error {
   constructor(
     public readonly status: number,
@@ -28,7 +31,8 @@ export async function api<T>(
     uploadKey?: string;
   } = {},
 ): Promise<T> {
-  const route = routes.find((r) => r.id === id);
+  const route =
+    demoMode && id === demoMyPostsRoute.id ? demoMyPostsRoute : routes.find((r) => r.id === id);
   if (!route) throw new Error('API гэрээ олдсонгүй: ' + id);
   let path = route.path;
   for (const [key, value] of Object.entries(options.params ?? {}))

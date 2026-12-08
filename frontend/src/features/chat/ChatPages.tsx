@@ -1,240 +1,223 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type MouseEvent } from 'react';
+import { idSchema, z, type PublicUser } from '@campusfind/contracts';
+import { Icon } from '../../Icon';
+import { api } from '../../api/client';
+import { Notice, useResource } from '../workflow';
 import {
-  chatSchema,
-  chatMessageSchema,
-  handoverSchema,
-  type PostView,
-  type PublicUser,
-  type z,
-} from '@campusfind/contracts';
-import { ActionForm, FeedFooter, Notice, useFeed, useResource } from '../workflow';
-type Chat = z.infer<typeof chatSchema>;
-type Handover = z.infer<typeof handoverSchema>;
-function member(chat: Chat, user: PublicUser) {
-  return (
-    chat.participants[0].id !== chat.participants[1].id &&
-    chat.participants.some((p) => p.id === user.id)
-  );
+  ChatConversation,
+  ChatState,
+  Avatar,
+  formatChatTime,
+  isParticipant,
+} from './ChatConversation';
+import type { Chat, Message } from './api';
+import './chat.css';
+
+function fromLocation() {
+  const path = window.location.pathname;
+  const id = path.startsWith('/chats/') ? path.slice('/chats/'.length) : '';
+  return idSchema.safeParse(id).success ? id : undefined;
 }
-export function ChatsPage({ user }: { user: PublicUser }) {
-  const list = useResource<Chat[]>('listChats');
-  const chats = list.data?.filter((c) => member(c, user));
-  return (
-    <section className="workflow">
-      <h1>Миний чатууд</h1>
-      {chats ? (
-        chats.length ? (
-          chats.map((c) => (
-            <article key={c.id}>
-              <a href={'/chats/' + c.id}>
-                {c.participants.find((p) => p.id !== user.id)?.displayName} · Чат нээх
-              </a>
-            </article>
-          ))
-        ) : (
-          <p>Чат алга. Олдсон зар дээрээс нийтлэгчтэй холбогдоорой.</p>
-        )
-      ) : (
-        <Notice {...list} />
-      )}
-    </section>
-  );
+
+function readSeen(userId: string): Record<string, string> {
+  try {
+    const value = JSON.parse(sessionStorage.getItem('campusfind-chat-seen:' + userId) ?? '{}');
+    const result = z.record(idSchema, idSchema).safeParse(value);
+    return result.success ? result.data : {};
+  } catch {
+    return {};
+  }
 }
-function Identity({ chat }: { chat: Chat }) {
-  const codes = useResource<{ userId: string; studentCode: string }[]>('chatIdentity', {
-    chatId: chat.id,
-  });
-  return codes.data ? (
-    <ul>
-      {codes.data.map((c) => {
-        const p = chat.participants.find((p) => p.id === c.userId);
-        return (
-          p && (
-            <li key={p.id}>
-              {p.displayName} · {c.studentCode}
-            </li>
-          )
-        );
-      })}
-    </ul>
-  ) : (
-    <Notice {...codes} />
-  );
+
+function isPlainNavigation(event: MouseEvent<HTMLAnchorElement>) {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
-function Confirm({ handoverId, chat, user }: { handoverId: string; chat: Chat; user: PublicUser }) {
-  const state = useResource<Handover>('getHandover', { handoverId });
-  const h = state.data;
-  if (!h) return <Notice {...state} />;
-  if (
-    h.id !== handoverId ||
-    h.postId !== chat.postId ||
-    h.ownerId === h.finderId ||
-    !chat.participants.every((p) => [h.ownerId, h.finderId].includes(p.id))
-  )
-    return <p role="alert">Хүлээлцэх мэдээлэл энэ чаттай тохирохгүй байна.</p>;
-  const confirmed = h.ownerId === user.id ? h.ownerConfirmed : h.finderConfirmed;
-  return (
-    <section>
-      <h3>Эд зүйл хүлээлцэх</h3>
-      <p>
-        Эзэн · {h.ownerConfirmed ? 'Баталсан' : 'Хүлээгдэж байна'}
-        <br />
-        Олсон хүн · {h.finderConfirmed ? 'Баталсан' : 'Хүлээгдэж байна'}
-      </p>
-      {h.completedAt ? (
-        <p role="status">Хоёр тал хүлээлцэж дууссан.</p>
-      ) : (
-        !confirmed && (
-          <ActionForm
-            id="confirmHandover"
-            params={{ handoverId }}
-            label="Хүлээлцсэнээ батлах"
-            onDone={state.reload}
-          >
-            <p>Эд зүйлээ биечлэн хүлээлцсэний дараа батална уу.</p>
-          </ActionForm>
-        )
-      )}
-      <button onClick={state.reload}>Баталгааг шинэчлэх</button>
-    </section>
-  );
-}
-function Claim({ chat, user }: { chat: Chat; user: PublicUser }) {
-  const params = { chatId: chat.id };
-  const post = useResource<PostView>('getPost', { postId: chat.postId });
-  const secret = useResource<{ hasSecret: boolean; question: string | null }>('getSecret', params);
-  const [assigned, setAssigned] = useState(''),
-    [result, setResult] = useState<boolean>();
-  if (chat.handoverId || assigned)
-    return <Confirm chat={chat} user={user} handoverId={chat.handoverId || assigned} />;
-  if (!post.data) return <Notice {...post} />;
-  if (post.data.type !== 'FOUND' || post.data.status !== 'ACTIVE')
-    return <p>Энэ зар дээр хүлээлцэх ажиллагаа нээх боломжгүй.</p>;
-  if (!secret.data) return <Notice {...secret} />;
-  const finder = post.data.author.id === user.id,
-    has = secret.data.hasSecret;
-  return (
-    <section>
-      <h3>Эзэмшил нотлох</h3>
-      {has ? (
-        <p>{secret.data.question}</p>
-      ) : (
-        <p>Нууц асуулт тохируулаагүй. Эзэмшлийн нотолгоог чатдаа хувиар тохирно уу.</p>
-      )}
-      {has && !finder && result !== true && !chat.claimVerified && (
-        <ActionForm<{ verified: boolean }>
-          id="verifyClaim"
-          params={params}
-          label="Хариугаа шалгуулах"
-          reset
-          success=""
-          onDone={(v) => setResult(v.verified)}
-        >
-          <label>
-            Таны хариу
-            <input name="answer" type="password" autoComplete="off" required maxLength={200} />
-          </label>
-        </ActionForm>
-      )}
-      {(has || result !== undefined) && (
-        <p role="status">
-          {result || chat.claimVerified
-            ? 'Эзэмшил баталгаажсан.'
-            : result === false
-              ? 'Хариу буруу байна.'
-              : finder
-                ? 'Нэхэмжлэгчийн баталгааг хүлээж байна.'
-                : ''}
-        </p>
-      )}
-      {finder && (!has || chat.claimVerified) && (
-        <ActionForm<Handover>
-          id="assignOwner"
-          params={{ postId: chat.postId }}
-          body={() => ({ chatId: chat.id })}
-          label="Энэ хүнийг эзэмшигчээр сонгох"
-          onDone={(h) => setAssigned(h.id)}
-        >
-          <p>Нэхэмжлэгч · {chat.participants.find((p) => p.id !== user.id)?.displayName}</p>
-        </ActionForm>
-      )}
-    </section>
-  );
-}
-function Conversation({
-  chat,
+
+export function ChatWorkspace({
   user,
-  refresh,
+  initialChatId,
 }: {
-  chat: Chat;
   user: PublicUser;
-  refresh: () => void;
+  initialChatId?: string;
 }) {
-  const feed = useFeed<z.infer<typeof chatMessageSchema>>(
-    'listMessages',
-    { chatId: chat.id },
-    true,
+  const [selectedId, setSelectedId] = useState(initialChatId);
+  const [search, setSearch] = useState('');
+  const [previews, setPreviews] = useState<Record<string, Message | null>>({});
+  const [seen, setSeen] = useState(() => readSeen(user.id));
+  const list = useResource<Chat[]>('listChats');
+  const chats = useMemo(
+    () => list.data?.filter((chat) => isParticipant(chat, user)),
+    [list.data, user],
   );
-  const [identity, setIdentity] = useState(false);
+
+  useEffect(() => {
+    const onPop = () => setSelectedId(fromLocation());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+  useEffect(() => {
+    document.title = (selectedId ? 'Хувийн чат' : 'Миний чатууд') + ' · CampusFind';
+  }, [selectedId]);
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('campusfind-chat-seen:' + user.id, JSON.stringify(seen));
+    } catch {
+      // Keep the current tab's unread state when storage is unavailable.
+    }
+  }, [seen, user.id]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    queueMicrotask(() => {
+      if (controller.signal.aborted) return;
+      for (const chat of chats ?? []) {
+        if (chat.id === selectedId) continue;
+        void api<Message[]>('listMessages', {
+          params: { chatId: chat.id },
+          query: { limit: 1 },
+          signal: controller.signal,
+        })
+          .then((messages) => {
+            if (controller.signal.aborted) return;
+            const latest = [...messages]
+              .reverse()
+              .find(
+                (message) =>
+                  message.chatId === chat.id &&
+                  chat.participants.some((participant) => participant.id === message.senderId),
+              );
+            setPreviews((old) => ({ ...old, [chat.id]: latest ?? null }));
+          })
+          .catch(() => {
+            // The list and participant names stay usable without a preview.
+          });
+      }
+    });
+    return () => controller.abort();
+  }, [chats, selectedId]);
+
+  const onLatest = useCallback((chatId: string, message: Message | undefined) => {
+    setPreviews((old) =>
+      old[chatId]?.id === message?.id && chatId in old
+        ? old
+        : { ...old, [chatId]: message ?? null },
+    );
+    if (message)
+      setSeen((old) => (old[chatId] === message.id ? old : { ...old, [chatId]: message.id }));
+  }, []);
+
+  function select(event: MouseEvent<HTMLAnchorElement>, chatId?: string) {
+    if (!isPlainNavigation(event)) return;
+    event.preventDefault();
+    if (selectedId === chatId) return;
+    window.history.pushState(null, '', chatId ? '/chats/' + chatId : '/chats');
+    setSelectedId(chatId);
+  }
+
+  const query = search.trim().toLocaleLowerCase('mn');
+  const rows = (chats ?? [])
+    .flatMap((chat) => {
+      const peer = chat.participants.find((person) => person.id !== user.id);
+      if (!peer) return [];
+      const latest = previews[chat.id];
+      if (
+        query &&
+        !peer.displayName.toLocaleLowerCase('mn').includes(query) &&
+        !latest?.body.toLocaleLowerCase('mn').includes(query)
+      )
+        return [];
+      return [{ chat, peer, latest }];
+    })
+    .sort((a, b) =>
+      (b.latest?.createdAt ?? b.chat.createdAt).localeCompare(
+        a.latest?.createdAt ?? a.chat.createdAt,
+      ),
+    );
+
   return (
-    <>
-      <a href={'/posts/' + chat.postId}>Холбогдох зар</a>
-      <h2>{chat.participants.find((p) => p.id !== user.id)?.displayName}</h2>
-      <button aria-expanded={identity} onClick={() => setIdentity((v) => !v)}>
-        {identity ? 'Оюутны код нуух' : 'Оролцогчдын код харах'}
-      </button>
-      {identity && <Identity chat={chat} />}
-      <section>
-        <h3>Мессежүүд</h3>
-        {feed.items
-          .filter((m) => m.chatId === chat.id && chat.participants.some((p) => p.id === m.senderId))
-          .map((m) => (
-            <p key={m.id}>
-              <strong>
-                {m.senderId === user.id
-                  ? 'Та'
-                  : chat.participants.find((p) => p.id === m.senderId)?.displayName}
-              </strong>
-              <br />
-              {m.body}
-            </p>
-          ))}
-        {!feed.items.length && !feed.busy && !feed.error && <p>Мессеж алга.</p>}
-        <FeedFooter {...feed} />
-        <ActionForm<z.infer<typeof chatMessageSchema>>
-          id="sendMessage"
-          params={{ chatId: chat.id }}
-          label="Мессеж илгээх"
-          reset
-          onDone={feed.load}
-        >
-          <label>
-            Мессеж
-            <textarea name="body" maxLength={1000} required />
-          </label>
-        </ActionForm>
-      </section>
-      <Claim chat={chat} user={user} />
-      <button onClick={refresh}>Чатын төлөв шинэчлэх</button>
-    </>
-  );
-}
-export function ChatPage({ chatId, user }: { chatId: string; user: PublicUser }) {
-  const resource = useResource<Chat>('getChat', { chatId });
-  const chat = resource.data;
-  return (
-    <section className="workflow">
-      <a href="/chats">← Миний чатууд</a>
-      <h1>Хувийн чат</h1>
-      {chat ? (
-        chat.id === chatId && member(chat, user) ? (
-          <Conversation key={chat.id} chat={chat} user={user} refresh={resource.reload} />
-        ) : (
-          <p role="alert">Энэ чатыг харах эрхгүй.</p>
-        )
-      ) : (
-        <Notice {...resource} />
-      )}
+    <section className="chat-page">
+      <h1>Чат</h1>
+      <div className="chat-workspace" data-selected={Boolean(selectedId)}>
+        <aside className="chat-sidebar" aria-labelledby="chat-list-title">
+          <div className="chat-sidebar-head">
+            <h2 id="chat-list-title">Ярианууд</h2>
+            <div className="chat-search">
+              <Icon name="search" />
+              <input
+                type="search"
+                aria-label="Чат хайх"
+                placeholder="Чат хайх"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+            </div>
+          </div>
+          <div className="chat-sidebar-scroll">
+            {!chats ? (
+              <Notice {...list} />
+            ) : rows.length ? (
+              <nav aria-label="Чатны жагсаалт">
+                {rows.map(({ chat, peer, latest }) => {
+                  const active = chat.id === selectedId;
+                  const unread =
+                    !active && latest && latest.senderId !== user.id && seen[chat.id] !== latest.id;
+                  return (
+                    <a
+                      key={chat.id}
+                      className="chat-row"
+                      href={'/chats/' + chat.id}
+                      onClick={(event) => select(event, chat.id)}
+                      aria-current={active ? 'page' : undefined}
+                    >
+                      <Avatar user={peer} />
+                      <span className="chat-row-copy">
+                        <strong>{peer.displayName}</strong>
+                        <span className="chat-preview">
+                          {latest && latest.senderId === user.id ? 'Та: ' : ''}
+                          {latest?.body ?? (latest === null ? 'Мессеж алга.' : 'Хувийн чат')}
+                        </span>
+                      </span>
+                      <span className="chat-row-meta">
+                        <time dateTime={latest?.createdAt ?? chat.createdAt}>
+                          {formatChatTime(latest?.createdAt ?? chat.createdAt)}
+                        </time>
+                        {unread && (
+                          <span className="chat-unread" role="img" aria-label="Уншаагүй мессеж" />
+                        )}
+                      </span>
+                    </a>
+                  );
+                })}
+              </nav>
+            ) : (
+              <p className="chat-sidebar-empty">
+                {query
+                  ? 'Тохирох чат олдсонгүй.'
+                  : 'Чат алга. Олдсон зар дээрээс нийтлэгчтэй холбогдоорой.'}
+              </p>
+            )}
+          </div>
+        </aside>
+        <div className="chat-pane">
+          {selectedId ? (
+            <ChatConversation
+              key={selectedId}
+              chatId={selectedId}
+              user={user}
+              onLatest={onLatest}
+              onBack={(event) => select(event)}
+            />
+          ) : (
+            <ChatState title="Чат сонгоно уу">
+              {chats && !chats.length ? (
+                <a href="/posts">Зарууд харах</a>
+              ) : (
+                <p>Ярианы жагсаалтаас чатаа сонгоод үргэлжлүүлээрэй.</p>
+              )}
+            </ChatState>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

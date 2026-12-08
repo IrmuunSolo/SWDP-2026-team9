@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --force",
+    "demo": "vite --mode demo --force",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test test/posts.test.mjs test/postUi.test.mjs",
+    "test:demo": "node --test test/demo.test.mjs",
     "test:browser": "node test/browser.mjs",
     "test:browser:api": "node test/browser-api.mjs"
   },

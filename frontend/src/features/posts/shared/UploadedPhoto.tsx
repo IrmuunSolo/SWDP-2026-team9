@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { api } from '../../../api/client';
 import { postError } from './postUi';
 
-export function UploadedPhoto({ photoId }: { photoId: string }) {
+export function UploadedPhoto({ photoId, fallback }: { photoId: string; fallback?: ReactNode }) {
   const [url, setUrl] = useState('');
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
@@ -28,12 +28,13 @@ export function UploadedPhoto({ photoId }: { photoId: string }) {
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [photoId, retry]);
+  if (fallback !== undefined && (!url || error)) return fallback;
   return (
     <>
       {url && !error && (
         <img
           src={url}
-          alt="Нийтэлсэн эд зүйлийн зураг"
+          alt={fallback === undefined ? 'Нийтэлсэн эд зүйлийн зураг' : ''}
           onError={() => setError('Зургийг харуулж чадсангүй.')}
         />
       )}
