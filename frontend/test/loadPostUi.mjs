@@ -11,11 +11,14 @@ export async function loadPostUi() {
   after(() => rm(dir, { recursive: true, force: true }));
   const contract = import.meta.resolve('@campusfind/contracts');
   for (const [source, target] of [
+    ['../src/api/demoRoutes.ts', 'demoRoutes.mjs'],
     ['../src/api/client.ts', 'client.mjs'],
     ['../src/features/posts/shared/postUi.ts', 'postUi.mjs'],
   ]) {
     const text = (await readFile(new URL(source, import.meta.url), 'utf8'))
       .replaceAll("'@campusfind/contracts'", JSON.stringify(contract))
+      .replaceAll("'./demoRoutes'", "'./demoRoutes.mjs'")
+      .replaceAll('import.meta.env', '({ DEV: true, MODE: "test" })')
       .replaceAll("'../../../api/client'", "'./client.mjs'");
     await writeFile(
       join(dir, target),
