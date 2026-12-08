@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { handoverSchema, type PostView, type PublicUser, type z } from '@campusfind/contracts';
 import { ActionForm, Notice, useResource } from '../workflow';
 import type { Chat } from './api';
@@ -78,6 +78,8 @@ export function Claim({
   const secret = useResource<{ hasSecret: boolean; question: string | null }>('getSecret', params);
   const [assigned, setAssigned] = useState(''),
     [result, setResult] = useState<boolean>();
+  const answerId = useId();
+  const [showAnswer, setShowAnswer] = useState(false);
   if (chat.handoverId || assigned)
     return <Confirm chat={chat} user={user} handoverId={chat.handoverId || assigned} />;
   if (!post.data) return <Notice {...post} />;
@@ -102,14 +104,35 @@ export function Claim({
           reset
           success=""
           onDone={(v) => {
+            setShowAnswer(false);
             setResult(v.verified);
             if (v.verified) refresh();
           }}
         >
-          <label>
-            Таны хариу
-            <input name="answer" type="password" autoComplete="off" required maxLength={200} />
-          </label>
+          <div className="form-field">
+            <label htmlFor={answerId}>Таны хариу</label>
+            <div className="password-input">
+              <input
+                id={answerId}
+                name="answer"
+                type={showAnswer ? 'text' : 'password'}
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                required
+                maxLength={200}
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                aria-label={showAnswer ? 'Хариуг нуух' : 'Хариуг харуулах'}
+                aria-controls={answerId}
+                onClick={() => setShowAnswer((visible) => !visible)}
+              >
+                {showAnswer ? 'Нуух' : 'Харах'}
+              </button>
+            </div>
+          </div>
         </ActionForm>
       )}
       {(has || result !== undefined) && (

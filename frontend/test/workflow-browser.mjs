@@ -197,12 +197,21 @@ export async function workflows(page, base, output, author, basePost, png) {
   await see(owner.displayName + ' · T123456789');
   await click('Оюутны код нуух');
   await openHandover();
+  const answer = page.getByLabel('Таны хариу');
+  await answer.fill('туршилтын хариу');
+  assert.equal(await answer.getAttribute('type'), 'password');
+  await click('Хариуг харуулах');
+  assert.equal(await answer.getAttribute('type'), 'text');
+  assert.equal(await answer.inputValue(), 'туршилтын хариу');
+  await click('Хариуг нуух');
+  assert.equal(await answer.getAttribute('type'), 'password');
+  assert.equal(await answer.inputValue(), 'туршилтын хариу');
   for (const state of [
     'Хариу буруу байна.',
     'Оролдлогын хязгаарт хүрлээ. Хэсэг хугацааны дараа дахин оролдоно уу.',
     'Эзэмшил баталгаажсан.',
   ]) {
-    await page.getByLabel('Таны хариу').fill('туршилтын хариу');
+    await answer.fill('туршилтын хариу');
     await click('Хариугаа шалгуулах');
     await see(state);
   }
