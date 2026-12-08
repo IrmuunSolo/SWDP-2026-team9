@@ -35,46 +35,52 @@ labs/                  Лабораторийн ажил
   lab07/               Лаб 7-ын модуль ба тест
 ```
 
-## Хөгжүүлэлтийн төлөв
+## Ажиллуулах
 
-Суурь хэрэгжүүлэлтэд бүртгэл, и-мэйл баталгаажуулалт, нэвтрэлт/гаралт, session cookie, зар үүсгэх/унших API, React форм, PostgreSQL schema/migration болон CI тохиргоо багтсан.
+Нэг repo-оос хоёр горимыг ажиллуулна. Командуудыг repo-ийн үндсэн хавтаснаас PowerShell дээр ажиллуулна.
 
-Зураг оруулах, хайлт/шүүлтүүр, сэтгэгдэл, хувийн чат, эзэмшил болон хүлээлгэн өгөх баталгаажуулалт, мэдэгдэл, moderation нь цааш хэрэгжүүлэх ажлууд. Гэрээ нь бэлэн боловч хэрэгжээгүй API замууд `501 NOT_IMPLEMENTED` буцаана. Нэвтрэлт одоогоор opaque session ашигладаг; [JWT шилжилт](docs/AUTH_JWT_PLAN.md) нь төлөвлөсөн ажил.
+| Горим | Команд | Веб апп | Өгөгдөл |
+| --- | --- | --- | --- |
+| Хэвийн | `npm.cmd start` | [localhost:15173](http://localhost:15173) | NestJS API, PostgreSQL ба Mailpit |
+| Демо | `npm.cmd run demo` | [127.0.0.1:15174](http://127.0.0.1:15174) | Vite процессын санах ой дахь жишээ өгөгдөл |
 
-## Локал орчинд эхлүүлэх
+### Хэвийн горим
 
-Git, Node.js 24 болон Docker Desktop суулгаж, Docker engine-ийг асаасан байна. Доорх командуудыг **repo-ийн үндсэн хавтаснаас**, PowerShell дээр ажиллуулна. Дэлгэрэнгүй тохиргоо: [SETUP.md](docs/SETUP.md).
+Node.js 24, npm 11 болон Docker Desktop-ийн Linux engine хэрэгтэй. Docker Desktop-ийг асаагаад ажиллуулна.
+
+```powershell
+npm.cmd start
+```
+
+Энэ команд PostgreSQL болон Mailpit-ийг асааж, төслийн image-ийг build хийнэ. Өгөгдлийн сангийн migration амжилттай дуусмагц NestJS backend, React frontend-ийг асаана.
+
+| Юуг шалгах | Хаяг |
+| --- | --- |
+| Веб апп | [http://localhost:15173](http://localhost:15173) |
+| API ба PostgreSQL холболт | [http://localhost:13000/api/v1/health/ready](http://localhost:13000/api/v1/health/ready) |
+| Swagger | [http://localhost:13000/docs](http://localhost:13000/docs) |
+| Mailpit | [http://localhost:18025](http://localhost:18025) |
+
+Веб апп дээр `@example.edu` хаягаар бүртгүүлж, Mailpit-ээс баталгаажуулах холбоосоо нээнэ. Нэвтэрсний дараа үүсгэсэн зар PostgreSQL-д хадгалагдана. Үйлчилгээний төлөвийг `npm.cmd run stack -- ps` командаар харж, `npm.cmd stop` командаар зогсооно. Зогсоох үед PostgreSQL volume хадгалагдана.
+
+Хэвийн горимд бүртгэл, и-мэйл баталгаажуулалт, нэвтрэлт, зар нийтлэх болон унших урсгал бодит API ашигладаг. API гэрээнд **planned** гэж тэмдэглэсэн үйлдлүүд болон зарын хайлт, шүүлтүүрийн нөхцөлтэй хүсэлтүүд хэвийн горимд `501 NOT_IMPLEMENTED` төлөвтэй. [API замуудын хэрэгжилтийн төлөв](docs/api/routes.md)
+
+### Демо горим
+
+Тусдаа демо checkout авах шаардлагагүй. Docker, PostgreSQL, SMTP болон `.env`-гүйгээр дараах командыг ажиллуулна.
 
 ```powershell
 npm.cmd ci
-# .env байхгүй бол жишиг тохиргоог хуулна.
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-npm.cmd run db:generate
-npm.cmd run infra:up
-npm.cmd run db:deploy
-npm.cmd run build
+npm.cmd run demo
 ```
 
-Root `.env` доторх сургуулийн и-мэйл домэйн болон бусад тохиргоог SETUP зааврын дагуу тохируулна. Дараа нь хоёр тусдаа terminal нээнэ:
+[Демо аппыг](http://127.0.0.1:15174) нээгээд Анугийн `demo01@example.edu` эсвэл Тэмүүлэнгийн `demo02@example.edu` бүртгэлээр нэвтэрнэ. Демо бүртгэлүүдийн туршилтын нууц үг `CampusDemo2026!`. Бэлэн 20 идэвхтэй зар, 10 нийтлэгч, зураг, чат, сэтгэгдэл, мэдэгдэл, эзэмшил нотлох болон хүлээлцэх жишээ бий. **Миний зарууд** хэсгээс өөрийн зарыг засаж, архивлаж үзнэ. Демо өөрчлөлтүүд серверийг дахин асаахад анхны төлөвт орно.
 
-```powershell
-# Terminal 1 — backend
-npm.cmd run dev:api
-```
+`15174` порт эзлэгдсэн бол `npm.cmd run demo -- --port 15175` командаар асаагаад [127.0.0.1:15175](http://127.0.0.1:15175)-ыг нээнэ. Демо бүртгэл, и-мэйл болон үзүүлэх дарааллыг [frontend-ийн заавраас](frontend/README.md) харна.
 
-```powershell
-# Terminal 2 — frontend
-npm.cmd run dev:web
-```
+### Код өөрчилж хөгжүүлэх
 
-| Үйлчилгээ | Хаяг |
-| --- | --- |
-| Веб апп | http://localhost:5173 |
-| API health | http://localhost:3000/api/v1/health |
-| API баримт (Swagger) | http://localhost:3000/docs |
-| Локал и-мэйл (Mailpit) | http://localhost:8025 |
-
-Бүртгэлийн баталгаажуулах и-мэйлийг Mailpit-ээс нээнэ. Үйлчилгээг зогсоохдоо `npm.cmd run infra:down` ашиглана; өгөгдлийн volume хадгалагдана.
+Frontend, backend-ийг host дээр тусдаа терминалаар ажиллуулж өөрчлөлтөө шууд харах бол root `.env`, `infra:up`, `dev:api`, `dev:web` ашиглах дарааллыг [SETUP.md](docs/SETUP.md)-ээс харна. Энэ тохиргооны веб хаяг [localhost:5173](http://localhost:5173).
 
 ## Багаар хөгжүүлэх заавар
 
@@ -96,6 +102,7 @@ npm.cmd run dev:web
 ```powershell
 npm.cmd run check
 npm.cmd test
+npm.cmd run test:demo
 ```
 
 `check` нь build, формат, API гэрээ, төлөвлөгөө болон давхаргын хамаарлыг шалгана. PostgreSQL integration тестийг тусдаа тестийн өгөгдлийн сантайгаар [TESTING.md](docs/TESTING.md)-ийн дагуу ажиллуулна. Шалгалтын үр дүн, ажиллуулаагүй шалгалтуудыг [VERIFICATION.md](docs/VERIFICATION.md)-д тэмдэглэсэн.

@@ -13,9 +13,12 @@
     "npm": ">=11 <12"
   },
   "scripts": {
+    "start": "npm run stack -- up -d --wait postgres mailpit && npm run stack -- run --build --rm --no-deps api npm run db:deploy && npm run stack -- up -d --wait api web",
+    "stop": "npm run stack -- down",
+    "stack": "docker compose -p swdp-2026-team9-full -f devops/compose.lab09.yaml",
     "dev:api": "npm run dev -w @campusfind/api",
     "dev:web": "npm run dev -w @campusfind/web",
-    "demo": "npm run build -w @campusfind/contracts && npm run demo -w @campusfind/web",
+    "demo": "npm run build -w @campusfind/contracts && npm run demo -w @campusfind/web --",
     "test:demo": "npm run build -w @campusfind/contracts && npm run test:demo -w @campusfind/web",
     "build": "npm run build -w @campusfind/contracts && npm run build -w @campusfind/database && npm run build -w @campusfind/api && npm run build -w @campusfind/web",
     "check": "npm run build && npm run format:check && npm run contract:check && npm run check:plan && npm run check:layout",
