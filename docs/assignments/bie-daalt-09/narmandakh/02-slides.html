@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="mn">
+  <meta charset="utf-8" /><title>Г.Нармандах — 4 слайд</title
+  ><style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #e6ebef;
+      color: #102c3c;
+      font-family: Arial, sans-serif;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: #fbfcfe;
+      padding: 40px 54px 45px;
+      position: relative;
+      break-after: page;
+      overflow: hidden;
+      margin: 20px auto;
+    }
+    .slide:last-child {
+      break-after: auto;
+    }
+    .eyebrow {
+      color: #497382;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.1;
+      margin: 18px 0 25px;
+    }
+    p {
+      font-size: 23px;
+      line-height: 1.25;
+      margin: 10px 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 12px 0 18px;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+    th {
+      text-align: left;
+      background: #12394a;
+      color: white;
+      padding: 11px 14px;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #d7e0e6;
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) {
+      background: #eef4f6;
+    }
+    strong {
+      color: #087d87;
+    }
+    th strong {
+      color: white;
+    }
+    .slide:nth-child(4) table {
+      font-size: 20px;
+    }
+    .slide:nth-child(4) td {
+      padding: 9px 12px;
+    }
+    .slide:nth-child(4) tbody tr:nth-child(4) {
+      background: #d4efec;
+    }
+    .slide p:last-of-type {
+      font-size: 15px;
+      color: #506776;
+      line-height: 1.3;
+    }
+    footer {
+      position: absolute;
+      bottom: 24px;
+      left: 54px;
+      right: 54px;
+      border-top: 1px solid #cdd9df;
+      padding-top: 12px;
+      font-size: 14px;
+      color: #506776;
+    }
+    footer span {
+      float: right;
+    }
+    aside {
+      display: none;
+    }
+    .bullet:before {
+      content: '• ';
+      color: #087d87;
+    }
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 12px 0;
+    }
+    .flow div {
+      border: 2px solid #087d87;
+      border-radius: 10px;
+      background: #edf8f7;
+      text-align: center;
+      padding: 18px 24px;
+      flex: 1;
+      font-size: 24px;
+    }
+    .flow b {
+      font-size: 27px;
+    }
+    .boundary {
+      font-size: 17px;
+      color: #a34127;
+      margin: 8px 0 20px;
+      padding-left: 290px;
+    }
+    .boundary span {
+      float: right;
+      padding-right: 40px;
+    }
+    @media print {
+      body {
+        background: white;
+      }
+      .slide {
+        margin: 0;
+      }
+    }
+  </style>
+  <body>
+    <section class="slide">
+      <div class="eyebrow">БАГ 9 / LLM АППЛИКЕЙШНЫ ХАМГААЛАЛТ</div>
+      <h1>LLM аппын 10 эрсдэл: OWASP 2025</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>LLM01–05</th>
+            <th>LLM06–10</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>01 Prompt Injection</strong></td>
+            <td><strong>06 Excessive Agency</strong></td>
+          </tr>
+          <tr>
+            <td><strong>02 Sensitive Information Disclosure</strong></td>
+            <td>07 System Prompt Leakage</td>
+          </tr>
+          <tr>
+            <td>03 Supply Chain</td>
+            <td>08 Vector and Embedding Weaknesses</td>
+          </tr>
+          <tr>
+            <td>04 Data and Model Poisoning</td>
+            <td>09 Misinformation</td>
+          </tr>
+          <tr>
+            <td>05 Improper Output Handling</td>
+            <td>10 Unbounded Consumption</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Номын хүрээ: хөрөнгө → аюул → хамгаалалтын шаардлага.</p>
+      <p><strong>Эх:</strong> [2, 2025 хувилбар, х. 3–38]; [1, х. 377–378, 383–385].</p>
+      <footer>Г.Нармандах · B232270057<span>1 / 4</span></footer>
+      <aside>
+        Номын ойлголтоос хэрэглээ рүү шилжинэ. LLM аппд загвараас гадна мэдээлэл хайх хэсэг,
+        хэрэглэгчийн эрх, холбогч байдгийг хэл. OWASP-ийг халдлагын давтамжийн статистик эсвэл бүрэн
+        баталгаажуулалтын стандарт гэж бүү нэрлэ. 2025 хувилбар 2024 оны 11-р сард гарсан нь зөрчил
+        биш. Гол гурван эрсдэлийг заагаад дараагийн слайд руу ор.
+      </aside>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">БАГ 9 / LLM АППЛИКЕЙШНЫ ХАМГААЛАЛТ</div>
+      <h1>Заавар, мэдээлэл, үйлдэх эрх</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Эрсдэл</th>
+            <th>Жишээ</th>
+            <th>Гол хамгаалалт</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>LLM01:</strong> даалгаврыг хазайлгах</td>
+            <td>Журамд суулгасан зааврыг дагах</td>
+            <td>Гаднын агуулгыг ялгах; серверийн хяналт</td>
+          </tr>
+          <tr>
+            <td><strong>LLM02:</strong> нууц задрах</td>
+            <td>Бусдын дүнг хариултад өгөх</td>
+            <td>Бүртгэл бүрийн унших эрх</td>
+          </tr>
+          <tr>
+            <td><strong>LLM06:</strong> илүүдэл үйлдэх боломж</td>
+            <td>Ангилагч бүртгэл өөрчлөх</td>
+            <td>Хэрэгцээт функц, хамгийн бага эрх</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Шууд: чатын оролт · Шууд бус: баримт / вэб / и-мэйл.</p>
+      <p>
+        <strong>Эх:</strong> [2, х. 3–9, 22–25]; [1, х. 383, 394, 400]. Жишээнүүд — төсөөлсөн
+        нөхцөл.
+      </p>
+      <footer>Г.Нармандах · B232270057<span>2 / 4</span></footer>
+      <aside>
+        Нэг дуулиантай жишээг гурван удаа өөр нэрээр тайлбарлахгүй. LLM01-д ямар зааврыг дагасан,
+        LLM02-т хэний мэдээлэл хэнд очсон, LLM06-д ямар хэрэгцээгүй эрх байсан гэдгийг тус тус
+        онцол. Мэдээлэл prompt injection-гүй ч задрах боломжтой. “Зөвхөн унших” эрх нь өөрчлөлтийн
+        эрсдэлийг бууруулна, харин уншиж болох мэдээллийн хүрээ буруу бол нууцлал хэвээр эрсдэлтэй.
+      </aside>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">БАГ 9 / LLM АППЛИКЕЙШНЫ ХАМГААЛАЛТ</div>
+      <h1>EchoLeak: итгэлцлийн заагийн алдаа</h1>
+      <div class="flow">
+        <div>Гаднын<br />и-мэйл</div>
+        <b>→</b>
+        <div>RAG<br />контекст</div>
+        <b>⇢</b>
+        <div>Зааврын<br />нөлөө</div>
+        <b>⇢</b>
+        <div>Гадагш<br />урсгал</div>
+      </div>
+      <div class="boundary">Өгөгдөл → зааврын нөлөө <span>Дотоод → гадаад</span></div>
+      <p><strong>Microsoft 365 Copilot · CVE-2025-32711</strong></p>
+      <p class="bullet"><strong>Зааг:</strong> гаднын өгөгдөл дотоод мэдээллийг чиглүүлэв.</p>
+      <p class="bullet">
+        <strong>2025 холбоос:</strong> LLM01 + LLM02; гаралтын боловсруулалт — LLM05.
+      </p>
+      <p class="bullet"><strong>Төлөв:</strong> судалгаагаар харуулсан; Microsoft зассан.</p>
+      <p class="bullet">
+        <strong>Бодит хулгай батлагдаагүй.</strong> Хэрэглэгч нэмэлт засвар хийх шаардлагагүй.
+      </p>
+      <p>
+        <strong>Эх:</strong> [3], [4], [6]; ангиллын шинжилгээ [2, х. 3, 7, 19]; давхар хамгаалалт
+        [1, х. 397].
+      </p>
+      <footer>Г.Нармандах · B232270057<span>3 / 4</span></footer>
+      <aside>
+        “Zero-click” гэдэг нь хортой и-мэйл/холбоосыг тусгайлан нээх шаардлагагүйг хэлнэ; Copilot
+        тухайн агуулгыг боловсруулсан нөхцөлтэй. “Бүх байгууллагын мэдээлэл” гэж бүү хэл: контекстэд
+        орсон, хэрэглэгчийн хандах эрхтэй мэдээлэл гэж хязгаарла. Advisory дахь зассан төлөвийг
+        ерөнхий хамгаалалтын зөвлөмжөөс ялга. LLM06 бол автомат үйлдлийг хязгаарлах сургамж; админ
+        эрх олдсон гэсэн нотолгоо биш. Архитектурын нарийвчилсан шийдэл нь дараагийн гишүүний хэсэгт
+        хамаарна.
+      </aside>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">БАГ 9 / LLM АППЛИКЕЙШНЫ ХАМГААЛАЛТ</div>
+      <h1>Их сургуулийн чатбот: STRIDE</h1>
+      <p>
+        <strong>Төсөөлсөн чатбот:</strong> сургуулийн нэвтрэлт + эрхтэй мэдээллийг унших RAG/API.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>STRIDE ангилал</th>
+            <th>Нэг аюул</th>
+            <th>Нэг хамгаалалт</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>S · Дүр эсгэх</td>
+            <td>Ажилтны нэрээр нэвтрэх</td>
+            <td>MFA</td>
+          </tr>
+          <tr>
+            <td>T · Өгөгдөл өөрчлөх</td>
+            <td>Журмыг зөвшөөрөлгүй солих</td>
+            <td>Баталсан хувилбарын хяналт</td>
+          </tr>
+          <tr>
+            <td>R · Үйлдлээ үгүйсгэх</td>
+            <td>Мэдээлэл үзсэнээ үгүйсгэх</td>
+            <td>Хамгаалалттай аудитын лог</td>
+          </tr>
+          <tr>
+            <td>I · Мэдээлэл задрах</td>
+            <td>Бусдын дүнг харуулах</td>
+            <td>Бүртгэл бүрийн эрхийн шалгалт</td>
+          </tr>
+          <tr>
+            <td>D · Үйлчилгээг тасалдуулах</td>
+            <td>Олон урт асуултаар нөөц шавхах</td>
+            <td>Хүсэлт/token-ы квот</td>
+          </tr>
+          <tr>
+            <td>E · Эрхээ хэтрүүлэх</td>
+            <td>Унших холбогч өгөгдөл засах</td>
+            <td>Зөвхөн унших DB эрх</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Монголд эхлэх алхам:</strong> сургалтын алба + IT → одоогийн эрхийн хяналт → хоёр
+        оюутны дансаар шалгах.
+      </p>
+      <p>
+        <strong>Эх:</strong> ангилал [7]; хамгаалалтын үндэслэл [1, х. 383, 394, 398, 400, 404].
+        Жишээ, санал — бидний загвар.
+      </p>
+      <footer>Г.Нармандах · B232270057<span>4 / 4</span></footer>
+      <aside>
+        Нэвтрүүлсэн систем биш гэдгийг эхэлж хэл. I мөрийг л дэлгэрүүл: өөрийн дүнг харах эрх нь бүх
+        оюутны дүнг харах эрх биш. Сургалтын алба эрхийн дүрэм тогтоож, IT нэгж API дээр
+        хэрэгжүүлнэ. Хиймэл өгөгдөлтэй хоёр оюутны дансаар зөвшөөрсөн ба хориглосон хандалтыг шалгах
+        саналыг тайлбарла. 07:00-д дараагийн илтгэгчид шилжүүл.
+      </aside>
+    </section>
+  </body>
+</html>
