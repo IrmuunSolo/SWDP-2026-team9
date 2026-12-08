@@ -303,9 +303,6 @@ button:not(:disabled):hover {
   align-items: start;
   gap: clamp(10px, 2vw, 24px);
 }
-.post-detail .post-layout--with-photos {
-  grid-template-columns: minmax(0, 1fr) clamp(88px, 25%, 168px);
-}
 .post-photo-rail {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -328,8 +325,7 @@ button:not(:disabled):hover {
 .workflow {
   max-width: 52rem;
 }
-.workflow > h1,
-.post-detail .post-copy > h1 {
+.workflow > h1 {
   letter-spacing: -0.035em;
 }
 :where(a, button, input, select, textarea, summary):focus-visible {

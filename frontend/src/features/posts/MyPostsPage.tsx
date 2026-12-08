@@ -55,7 +55,7 @@ function MyPostRow({ post, open }: { post: PostView; open: (action: PostAction) 
       </span>
       <div className="my-post-actions">
         {!hidden && (
-          <a href={`/posts/${post.id}`} className="my-post-view">
+          <a href={`/posts/${post.id}?from=mine`} className="my-post-view">
             <Icon name="eye" /> Үзэх
           </a>
         )}

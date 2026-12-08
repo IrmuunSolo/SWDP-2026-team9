@@ -642,9 +642,6 @@ footer {
 .site-header nav {
   flex-wrap: wrap;
 }
-.post-detail {
-  margin-top: 24px;
-}
 .post-description {
   white-space: pre-wrap;
 }

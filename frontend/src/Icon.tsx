@@ -13,6 +13,8 @@ const shapes = {
   eye: 'M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Zm13 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z',
   edit: 'm14 5 5 5M4 20l5-1L21 7l-4-4L5 15Z',
   calendar: 'M4 6h16v15H4z M4 10h16 M8 3v6m8-6v6',
+  check: 'm4 12 5 5L20 6',
+  flag: 'M4 21V4m0 1c6-5 10 5 16 0v11c-6 5-10-5-16 0',
   arrowLeft: 'M20 12H4m7-7-7 7 7 7',
   send: 'M22 2 7 13m15-11-7 20-4-9-9-4 20-7Z',
   userCode: 'M4 5h16v14H4zM8 9h1m-1 4h3m3-4h3m-3 4h3',

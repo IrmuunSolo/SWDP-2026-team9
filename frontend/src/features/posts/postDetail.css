@@ -1,0 +1,298 @@
+.post-detail-page {
+  --detail-line: #cfddd4;
+  --detail-muted: #456056;
+  --detail-surface: #fff;
+  max-width: 1172px;
+  margin-inline: auto;
+}
+.post-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--forest);
+  font-weight: 650;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+.post-detail-back:hover {
+  text-decoration: underline;
+}
+.post-detail-page .post-detail-overview,
+.post-detail-page .post-detail-panel,
+.post-detail-state {
+  border: 1px solid var(--detail-line);
+  border-radius: 14px;
+  background: var(--detail-surface);
+  padding: clamp(15px, 2.4vw, 28px);
+  margin: 0;
+}
+.post-detail-overview {
+  display: grid;
+  gap: clamp(16px, 3vw, 32px);
+}
+.post-detail-overview[data-gallery='true'] {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+}
+.post-detail-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.post-detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.post-detail-badges > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #edf1ef;
+  color: #385048;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.post-detail-badges > [data-kind='FOUND'],
+.post-detail-badges > [data-status='ACTIVE'] {
+  background: #dcf0df;
+  color: #154c32;
+}
+.post-detail-badges > [data-kind='LOST'] {
+  background: #fff1cb;
+  color: #624514;
+}
+.post-detail-copy > h1 {
+  margin: 12px 0 0;
+  color: var(--forest);
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.027em;
+}
+.post-detail-copy > .post-description {
+  margin: 9px 0 0;
+  color: #263f35;
+  font-size: clamp(0.97rem, 1.4vw, 1.13rem);
+}
+.post-detail-meta {
+  display: grid;
+  align-items: start;
+  gap: 8px;
+  margin: 21px 0;
+}
+.post-detail-meta > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 8px;
+}
+.post-detail-meta dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+}
+.post-detail-meta dt .ui-icon {
+  flex: none;
+  color: var(--forest);
+}
+.post-detail-meta dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--detail-muted);
+}
+.post-detail-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--detail-line);
+}
+.post-detail-author {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+.post-detail-author strong,
+.post-detail-author small {
+  display: block;
+}
+.post-detail-author small,
+.post-detail-comments small {
+  color: var(--detail-muted);
+}
+.post-detail-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #dff0e3;
+  color: var(--forest);
+  font-weight: 750;
+}
+.post-detail-contact form {
+  min-width: 0;
+  margin: 0;
+  gap: 0;
+}
+.post-detail-contact fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.post-detail-contact button,
+.post-detail-edit > button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.post-detail-contact form > [role='status']:empty,
+.post-detail-discussion form > [role='status']:empty,
+.post-detail-photo-admin > [role='status']:empty {
+  display: none;
+}
+.post-detail-gallery {
+  min-width: 0;
+}
+.post-detail-gallery .post-detail-photo {
+  align-content: stretch;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--detail-line);
+  border-radius: 11px;
+  background: #f1f6f1;
+}
+.post-detail-gallery .post-detail-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.post-detail-photo > p,
+.post-detail-photo > div {
+  padding: 8px 12px;
+  text-align: center;
+}
+.post-detail-gallery-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 9px;
+}
+.post-detail-gallery-controls button {
+  min-width: 42px;
+  min-height: 42px;
+}
+.post-detail-gallery-controls button[aria-pressed='true'] {
+  border-color: #9cc7aa;
+  background: #dff0e3;
+  color: var(--forest);
+  font-weight: 700;
+}
+.post-detail-page .post-detail-workflow {
+  max-width: none;
+  margin: 18px 0 0;
+}
+.post-detail-panel h2 {
+  color: var(--forest);
+  margin: 0;
+  font-size: 1.38rem;
+}
+.post-detail-discussion form {
+  max-width: none;
+  margin: 14px 0 0;
+}
+.post-detail-discussion textarea {
+  min-height: 76px;
+}
+.post-detail-discussion small {
+  color: var(--detail-muted);
+}
+.post-detail-comments {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.post-detail-comments > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--detail-line);
+}
+.post-detail-comments p {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.post-detail-owner > * + *,
+.post-detail-edit > * + * {
+  margin-top: 12px;
+}
+.post-detail-photo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.post-detail-secondary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.post-detail-secondary .post-detail-refresh {
+  margin-inline-start: auto;
+}
+.post-detail-workflow .post-detail-secondary > details {
+  flex: 1 1 250px;
+  padding: 10px 12px;
+  border-color: transparent;
+  background: transparent;
+}
+.post-detail-secondary > details[open] {
+  border-color: var(--detail-line);
+  background: var(--detail-surface);
+}
+.post-detail-secondary summary {
+  color: var(--forest);
+}
+@media (max-width: 680px) {
+  .post-detail-overview[data-gallery='true'] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .post-detail-overview[data-gallery='true'] .post-detail-copy {
+    display: contents;
+  }
+  .post-detail-overview[data-gallery='true'] .post-detail-copy > h1,
+  .post-detail-overview[data-gallery='true'] .post-detail-copy > .post-description,
+  .post-detail-overview[data-gallery='true'] .post-detail-meta {
+    margin: 0;
+  }
+  .post-detail-overview[data-gallery='true'] .post-detail-meta {
+    order: 1;
+  }
+  .post-detail-overview[data-gallery='true'] .post-detail-contact {
+    order: 2;
+  }
+  .post-detail-meta > div {
+    grid-template-columns: 106px minmax(0, 1fr);
+    font-size: 0.92rem;
+  }
+}

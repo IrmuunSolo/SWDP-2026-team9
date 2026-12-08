@@ -2,10 +2,10 @@ import { CATEGORY_LABELS, LOCATION_LABELS, type PostView } from '@campusfind/con
 
 import { UploadedPhoto } from './UploadedPhoto';
 import { Icon } from '../../../Icon';
-export function PostContent({ post, detail = false }: { post: PostView; detail?: boolean }) {
-  const photos = detail ? (post.photos ?? []) : (post.photos?.slice(0, 1) ?? []);
+export function PostContent({ post }: { post: PostView }) {
+  const photo = post.photos?.[0];
   return (
-    <div className={photos.length ? 'post-layout post-layout--with-photos' : 'post-layout'}>
+    <div className={photo ? 'post-layout post-layout--with-photos' : 'post-layout'}>
       <div className="post-copy">
         <div className="post-labels">
           <span data-kind={post.type}>{post.type === 'LOST' ? 'Гээгдсэн' : 'Олдсон'}</span>
@@ -14,13 +14,9 @@ export function PostContent({ post, detail = false }: { post: PostView; detail?:
             {CATEGORY_LABELS[post.category]}
           </span>
         </div>
-        {detail ? (
-          <h1>{post.title}</h1>
-        ) : (
-          <h2>
-            <a href={`/posts/${post.id}`}>{post.title}</a>
-          </h2>
-        )}
+        <h2>
+          <a href={`/posts/${post.id}`}>{post.title}</a>
+        </h2>
         <p className="post-description">{post.description}</p>
         <p>
           {LOCATION_LABELS[post.location]} ·{' '}
@@ -36,17 +32,12 @@ export function PostContent({ post, detail = false }: { post: PostView; detail?:
               : 'Эзэнтэй биечлэн уулзана'}
           </p>
         )}
-        {detail && !post.photos && (
-          <p className="muted">Зураг харах боломж хараахан бэлэн болоогүй байна.</p>
-        )}
       </div>
-      {photos.length > 0 && (
+      {photo && (
         <div className="post-photo-rail">
-          {photos.map((p) => (
-            <div className="photo-item" key={p.id}>
-              <UploadedPhoto photoId={p.id} />
-            </div>
-          ))}
+          <div className="photo-item">
+            <UploadedPhoto key={photo.id} photoId={photo.id} />
+          </div>
         </div>
       )}
     </div>

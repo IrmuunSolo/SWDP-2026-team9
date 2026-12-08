@@ -69,7 +69,7 @@ type FormProps<T> = {
   id: string;
   params?: Record<string, string>;
   children: React.ReactNode;
-  label: string;
+  label: React.ReactNode;
   onDone?: (data: T) => void;
   body?: (fields: FormData) => unknown;
   reset?: boolean;
